@@ -55,3 +55,16 @@ const awsSpoke2Cluster = new multiCloudKubernetes.KubernetesCluster("aws-spoke-2
 
 export const spoke2Kubeconfig = pulumi.secret(awsSpoke2Cluster.kubeconfig);
 export const spoke2ClusterName = awsSpoke2Cluster.clusterName;
+
+const awsSpoke3Cluster = new multiCloudKubernetes.KubernetesCluster("aws-spoke-3-cluster", {
+    provider: "aws",
+    clusterName: "aws-spoke-3-cluster",
+    version: "1.33",
+    role: "spoke",
+    region: "eu-central-1",
+    hubKubeconfig: azureCluster.kubeconfig,
+    hubEndpoint: azureCluster.endpoint,
+});
+
+export const spoke3Kubeconfig = pulumi.secret(awsSpoke3Cluster.kubeconfig);
+export const spoke3ClusterName = awsSpoke3Cluster.clusterName;
