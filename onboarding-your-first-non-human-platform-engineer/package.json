@@ -2,7 +2,7 @@
   "name": "acme-commerce-infra",
   "version": "0.1.0",
   "private": true,
-  "description": "acme-commerce on AWS: two Fargate services behind one ALB, a DynamoDB ledger for the safe-mistake demo, and a read-only ESC environment for the AI agent",
+  "description": "acme-commerce on AWS: two Fargate services behind API Gateway and an internal ALB, a DynamoDB ledger for the safe-mistake demo, and a read-only ESC environment for the AI agent",
   "main": "index.ts",
   "engines": { "node": ">=20" },
   "devDependencies": {

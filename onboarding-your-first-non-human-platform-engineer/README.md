@@ -11,11 +11,12 @@ Speakers:
 >
 > In this session we onboard an AI coding agent onto a real infrastructure repo in one week. Pulumi IaC gives it a plan for every change, and Pulumi ESC gives it credentials that can look but not touch. Entire gives it memory, a record of why it did what it did, and a review process built for agent-written code. You'll leave with an onboarding checklist you can run on your own team.
 
-This folder is the "real infrastructure repo". One Pulumi TypeScript program deploys [acme-commerce](https://github.com/dirien/acme-commerce), two Go services, to AWS. A read-only Pulumi ESC environment gives the agent credentials that can run `pulumi preview` but never `pulumi up`. `AGENTS.md` holds the house rules the agent follows.
+This folder is the "real infrastructure repo". One Pulumi TypeScript program deploys [acme-commerce](https://github.com/dirien/acme-commerce), two Go services, to AWS. The only public endpoint is an Amazon API Gateway HTTP API. It reaches the ECS services through a VPC link and an internal ALB, so no service exposes an endpoint of its own. A read-only Pulumi ESC environment gives the agent credentials that can run `pulumi preview` but never `pulumi up`. `AGENTS.md` holds the house rules the agent follows.
 
 ```mermaid
 flowchart LR
-  User --> ALB
+  User --> APIGW[API Gateway HTTP API]
+  APIGW -- "VPC link" --> ALB[internal ALB]
   ALB -- "/orders*" --> Orders[orders :8080]
   ALB -- "/products*, /reservations*" --> Inventory[inventory :8081]
   Orders -- "INVENTORY_URL via Service Connect" --> Inventory
@@ -50,7 +51,9 @@ curl "$URL/products"
 curl "$URL/orders"
 ```
 
-The outputs are `url` (the ALB) and `tableName` (the DynamoDB ledger).
+The outputs are `url` (the API Gateway endpoint) and `tableName` (the DynamoDB ledger).
+
+API Gateway serves only the routes of the services' public API: `GET /orders`, `POST /orders`, `GET /products`, `GET /products/{sku}` and `POST /reservations`. Any other path, `/healthz` included, gets a 404 from API Gateway. The ALB is internal and accepts traffic only from the VPC link. The tasks accept traffic only from the ALB and from each other. They have a public IP only to pull images from ECR, because the default VPC has no NAT gateway.
 
 The images are built from the git ref in `acmeRef` (default `main`). To build another branch, tag or commit, run `pulumi config set acmeRef <ref>`.
 
@@ -123,7 +126,7 @@ The teardown script removes the ESC environment and the role. It leaves the shar
 
 ## Layout
 
-- `index.ts`: the program. It has the provider with the default tags, the default VPC and security groups, the ECS cluster with a Service Connect namespace, ECR and the two image builds, the ALB with its path rules and `/healthz` target groups, the two Fargate services, and the ledger table.
+- `index.ts`: the program. It has the provider with the default tags, the default VPC and security groups, the ECS cluster with a Service Connect namespace, ECR and the two image builds, the internal ALB with its path rules and `/healthz` target groups, the API Gateway HTTP API with its VPC link and routes, the two Fargate services, and the ledger table.
 - `Pulumi.yaml`: the project, `acme-commerce-infra`.
 - `Pulumi.dev.yaml`: the stack config for humans. It imports `pulumi-idp/auth` and pins the region.
 - `Pulumi.dev.agent.yaml`: the same config for the agent, without the import.

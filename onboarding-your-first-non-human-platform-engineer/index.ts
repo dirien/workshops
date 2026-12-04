@@ -1,9 +1,12 @@
 // acme-commerce on AWS: the infrastructure the workshop's AI agent is onboarded onto.
 //
-// Two Go services from https://github.com/dirien/acme-commerce run on ECS Fargate
-// behind one Application Load Balancer:
+// Two Go services from https://github.com/dirien/acme-commerce run on ECS Fargate.
+// The only public endpoint is an API Gateway HTTP API. It sends each API route
+// through a VPC link to one internal Application Load Balancer, which forwards
+// it to the service that owns the path:
 //   orders    :8080  /orders*                     (calls inventory through Service Connect)
 //   inventory :8081  /products*, /reservations*
+// Neither the ALB nor the tasks accept traffic from the internet.
 // Plus one small DynamoDB table, the target of the "safe mistake" demo.
 //
 // Modeled on docker-pulumi/solutions/aws-dbc-done/index.ts, with a local build
@@ -35,19 +38,30 @@ const opts: pulumi.CustomResourceOptions = { provider };
 const componentOpts: pulumi.ComponentResourceOptions = { providers: [provider] };
 
 // ---------------------------------------------------------------------------
-// Network: the default VPC, public subnets (no NAT), two security groups.
+// Network: the default VPC, public subnets (no NAT), three security groups.
+// The chain is API Gateway VPC link -> internal ALB -> tasks; each group only
+// accepts traffic from the one before it.
 // ---------------------------------------------------------------------------
 const vpc = new awsx.ec2.DefaultVpc("default-vpc", {}, componentOpts);
 
+// The VPC link's network interfaces only talk to the ALB listener.
+const vpcLinkSg = new aws.ec2.SecurityGroup("vpc-link-sg", {
+    vpcId: vpc.vpcId,
+    description: "acme-commerce API Gateway VPC link: HTTP to the internal ALB",
+    egress: [{ protocol: "tcp", fromPort: 80, toPort: 80, cidrBlocks: ["0.0.0.0/0"] }],
+}, opts);
+
 const albSg = new aws.ec2.SecurityGroup("alb-sg", {
     vpcId: vpc.vpcId,
-    description: "acme-commerce ALB: HTTP from the internet",
-    ingress: [{ protocol: "tcp", fromPort: 80, toPort: 80, cidrBlocks: ["0.0.0.0/0"] }],
+    description: "acme-commerce internal ALB: HTTP from the API Gateway VPC link only",
+    ingress: [{ protocol: "tcp", fromPort: 80, toPort: 80, securityGroups: [vpcLinkSg.id] }],
     egress: [{ protocol: "-1", fromPort: 0, toPort: 0, cidrBlocks: ["0.0.0.0/0"] }],
 }, opts);
 
 // The tasks accept traffic from the ALB, and from each other (orders -> inventory
 // through the Service Connect proxy). Egress is open so the tasks can pull from ECR.
+// The tasks get a public IP only for that pull (there is no NAT); no ingress rule
+// admits the internet, so the IP is not an endpoint.
 const servicesSg = new aws.ec2.SecurityGroup("services-sg", {
     vpcId: vpc.vpcId,
     description: "acme-commerce tasks: app ports from the ALB and from each other",
@@ -109,8 +123,9 @@ const ordersImage = buildImage("orders");
 const inventoryImage = buildImage("inventory");
 
 // ---------------------------------------------------------------------------
-// Load balancer. An ALB cannot rewrite paths, so the services keep their own
-// paths and the listener routes on them:
+// Internal load balancer, reachable only through the API Gateway VPC link.
+// An ALB cannot rewrite paths, so the services keep their own paths and the
+// listener routes on them:
 //   /orders*                    -> orders
 //   /products*, /reservations*  -> inventory
 //   anything else               -> 404
@@ -119,6 +134,7 @@ const inventoryImage = buildImage("inventory");
 const healthCheck = { path: "/healthz", matcher: "200", interval: 15, healthyThreshold: 2 };
 
 const alb = new awsx.lb.ApplicationLoadBalancer("alb", {
+    internal: true,
     subnetIds: vpc.publicSubnetIds,
     securityGroups: [albSg.id],
     defaultSecurityGroup: { skip: true },
@@ -162,6 +178,59 @@ const inventoryRule = new aws.lb.ListenerRule("inventory", {
     conditions: [{ pathPattern: { values: ["/products*", "/reservations*"] } }],
     actions: [{ type: "forward", targetGroupArn: inventoryTg.arn }],
 }, opts);
+
+// ---------------------------------------------------------------------------
+// API Gateway: the one public endpoint. An HTTP API with a VPC link to the
+// internal ALB listener. The routes are the services' public API (from the
+// acme-commerce OpenAPI specs); any other path, /healthz included, gets a 404
+// from API Gateway and never reaches the VPC. Paths pass through unchanged, so
+// the ALB rules above pick the service. A new endpoint needs a route here and,
+// for a new path prefix, a listener rule.
+// ---------------------------------------------------------------------------
+const vpcLink = new aws.apigatewayv2.VpcLink("acme", {
+    name: `acme-${stack}`,
+    subnetIds: vpc.publicSubnetIds,
+    securityGroupIds: [vpcLinkSg.id],
+}, opts);
+
+const api = new aws.apigatewayv2.Api("acme", {
+    name: `acme-commerce-${stack}`,
+    protocolType: "HTTP",
+    description: "acme-commerce public API",
+}, opts);
+
+const albIntegration = new aws.apigatewayv2.Integration("alb", {
+    apiId: api.id,
+    integrationType: "HTTP_PROXY",
+    integrationMethod: "ANY",
+    integrationUri: listenerArn,
+    connectionType: "VPC_LINK",
+    connectionId: vpcLink.id,
+    payloadFormatVersion: "1.0",
+}, opts);
+
+const routeKeys: Record<string, string> = {
+    "list-orders": "GET /orders",
+    "create-order": "POST /orders",
+    "list-products": "GET /products",
+    "get-product": "GET /products/{sku}",
+    "create-reservation": "POST /reservations",
+};
+const routes = Object.entries(routeKeys).map(([name, routeKey]) =>
+    new aws.apigatewayv2.Route(name, {
+        apiId: api.id,
+        routeKey,
+        target: pulumi.interpolate`integrations/${albIntegration.id}`,
+    }, opts));
+
+// $default stage with auto-deploy: route changes go live on `pulumi up`.
+// The throttle caps what the public endpoint can push into the services.
+const apiStage = new aws.apigatewayv2.Stage("default", {
+    apiId: api.id,
+    name: "$default",
+    autoDeploy: true,
+    defaultRouteSettings: { throttlingBurstLimit: 100, throttlingRateLimit: 50 },
+}, { ...opts, dependsOn: routes });
 
 // ---------------------------------------------------------------------------
 // Services. Service Connect needs a named port mapping. inventory publishes
@@ -255,7 +324,10 @@ const ledger = new aws.dynamodb.Table("ledger", {
     attributes: [{ name: "orderId", type: "S" }],
 }, { ...opts, deleteBeforeReplace: true });
 
-export const url = pulumi.interpolate`http://${alb.loadBalancer.dnsName}`;
+// The $default stage serves at the API root. apiEndpoint has no trailing slash,
+// so `$URL/products` works. Waiting on the stage keeps the URL from appearing
+// before it serves.
+export const url = pulumi.all([api.apiEndpoint, apiStage.id]).apply(([endpoint]) => endpoint);
 export const tableName = ledger.name;
 export const ordersService = orders.service.name;
 export const inventoryService = inventory.service.name;
