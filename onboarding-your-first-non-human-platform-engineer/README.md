@@ -1,0 +1,136 @@
+# Onboarding your first non-human platform engineer
+
+Demo code for the workshop [Onboarding your first non-human platform engineer](https://www.pulumi.com/events/onboarding-your-first-non-human-platform-engineer/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops) (Dec 8, 2026, 60 min).
+
+Speakers:
+
+- Engin Diri, Principal Solutions Architect, Pulumi
+- Lizzie Siegle, Staff Developer Advocate, Entire
+
+> Your next platform engineer doesn't need a laptop, a desk, or a welcome lunch. It does need what every new hire needs: scoped access, the house rules, a first task, a code review, and room to make a mistake without taking down prod.
+>
+> In this session we onboard an AI coding agent onto a real infrastructure repo in one week. Pulumi IaC gives it a plan for every change, and Pulumi ESC gives it credentials that can look but not touch. Entire gives it memory, a record of why it did what it did, and a review process built for agent-written code. You'll leave with an onboarding checklist you can run on your own team.
+
+This folder is the "real infrastructure repo". One Pulumi TypeScript program deploys [acme-commerce](https://github.com/dirien/acme-commerce), two Go services, to AWS. A read-only Pulumi ESC environment gives the agent credentials that can run `pulumi preview` but never `pulumi up`. `AGENTS.md` holds the house rules the agent follows.
+
+```mermaid
+flowchart LR
+  User --> ALB
+  ALB -- "/orders*" --> Orders[orders :8080]
+  ALB -- "/products*, /reservations*" --> Inventory[inventory :8081]
+  Orders -- "INVENTORY_URL via Service Connect" --> Inventory
+  Agent -- "pulumi env run agent-readonly" --> ESC[ESC OIDC] --> Role[IAM role ReadOnlyAccess]
+  Role -- preview only --> AWS
+```
+
+## Prerequisites
+
+- A [Pulumi Cloud](https://app.pulumi.com/signup?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops) account and the Pulumi CLI. Set the organization with `export PULUMI_ORG=<org>` or `pulumi org set-default <org>`.
+- AWS access through the ESC environment `pulumi-idp/auth`. It mints short-lived credentials with [OIDC](https://www.pulumi.com/docs/esc/integrations/dynamic-login-credentials/aws-login/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops). There are no static keys anywhere in this folder.
+- Node.js 20 or later, and npm.
+- Docker with buildx, for `pulumi up` only. `pulumi preview` does not build images.
+- AWS CLI v2 and bash, for the agent setup scripts.
+
+## Deploy
+
+The stack `dev` imports `pulumi-idp/auth` in `Pulumi.dev.yaml` and pins `aws:region` to `us-east-2`.
+
+```bash
+npm ci
+pulumi stack select --create dev
+pulumi env run pulumi-idp/auth -- pulumi preview --stack dev
+pulumi up --stack dev
+```
+
+Always read the preview before you run `up`. The first `up` builds both images from the acme-commerce repository and pushes them to ECR. Then try the services:
+
+```bash
+URL=$(pulumi stack output url)
+curl "$URL/products"
+curl "$URL/orders"
+```
+
+The outputs are `url` (the ALB) and `tableName` (the DynamoDB ledger).
+
+The images are built from the git ref in `acmeRef` (default `main`). To build another branch, tag or commit, run `pulumi config set acmeRef <ref>`.
+
+## Read-only agent environment
+
+The agent gets its own ESC environment, `<org>/onboarding-agent/agent-readonly`. It assumes the IAM role `acme-agent-readonly` through OIDC. The role has only the AWS managed policy `ReadOnlyAccess`. Its trust policy accepts only tokens for that one environment: audience `aws:<org>`, subject `pulumi:environments:org:<org>:env:onboarding-agent/agent-readonly`. The environment imports nothing, so it cannot reach `pulumi-idp/auth`.
+
+### Set it up (once, by a human)
+
+```bash
+pulumi env run pulumi-idp/auth -- ./scripts/setup-agent-readonly.sh
+```
+
+The script makes sure the `api.pulumi.com/oidc` provider exists in the account. It creates or updates the role and attaches `ReadOnlyAccess`. Then it creates or updates the ESC environment from `esc/agent-readonly.yaml`. At the end it prints the role ARN and the environment name. You can run it again safely. To change the names, set `AGENT_ESC_PROJECT`, `AGENT_ESC_NAME` or `AGENT_ROLE_NAME`.
+
+### Give the agent a Pulumi token
+
+Give the agent its own `PULUMI_ACCESS_TOKEN`, for example a team token. The token must be able to:
+
+- open `onboarding-agent/agent-readonly`
+- read and preview the `acme-commerce-infra/dev` stack
+
+It must not have access to `pulumi-idp/auth`.
+
+### Preview as the agent
+
+`Pulumi.dev.yaml` imports `pulumi-idp/auth`, so the agent uses `Pulumi.dev.agent.yaml` instead. This file has the same config but no import. The preview runs against the same `dev` stack and its state. The AWS credentials come only from the read-only environment:
+
+```bash
+export PULUMI_ACCESS_TOKEN=<agent token>
+pulumi env run <org>/onboarding-agent/agent-readonly -- \
+  pulumi preview --stack dev --config-file Pulumi.dev.agent.yaml
+```
+
+### Apply as the agent: denied
+
+Make a change, for example rename the ledger's hash key in `index.ts`. Then try to apply it with the same credentials:
+
+```bash
+pulumi env run <org>/onboarding-agent/agent-readonly -- \
+  pulumi up --stack dev --config-file Pulumi.dev.agent.yaml
+```
+
+The preview step shows the plan. The update then fails, because AWS refuses the first write call:
+
+```text
+error: ... api error AccessDenied: User: arn:aws:sts::<account>:assumed-role/acme-agent-readonly/acme-agent-readonly
+is not authorized to perform: dynamodb:DeleteTable ...
+```
+
+If the stack has no pending changes, `up` has nothing to do and nothing is denied. AWS refuses direct writes the same way:
+
+```bash
+pulumi env run <org>/onboarding-agent/agent-readonly -- \
+  aws dynamodb delete-table --table-name "$(pulumi stack output tableName)"
+```
+
+### The safe mistake
+
+The table `acme-orders-ledger-<stack>` is there to be broken. Rename its `hashKey` (and the matching attribute) in `index.ts`. The change is one line and looks harmless in code review. `pulumi preview` shows the truth: `replace`, delete then create, so the database is lost. The table has no `protect` on purpose. With `protect`, preview would stop with an error, and the plan would not show the replace.
+
+## Teardown
+
+```bash
+pulumi env run pulumi-idp/auth -- ./scripts/teardown-agent-readonly.sh
+pulumi destroy --stack dev
+```
+
+The teardown script removes the ESC environment and the role. It leaves the shared `api.pulumi.com/oidc` provider in place. `pulumi destroy` removes everything the program created. The ECR repository is deleted with its images (`forceDelete`).
+
+## Layout
+
+- `index.ts`: the program. It has the provider with the default tags, the default VPC and security groups, the ECS cluster with a Service Connect namespace, ECR and the two image builds, the ALB with its path rules and `/healthz` target groups, the two Fargate services, and the ledger table.
+- `Pulumi.yaml`: the project, `acme-commerce-infra`.
+- `Pulumi.dev.yaml`: the stack config for humans. It imports `pulumi-idp/auth` and pins the region.
+- `Pulumi.dev.agent.yaml`: the same config for the agent, without the import.
+- `esc/agent-readonly.yaml`: the read-only ESC environment template. The setup script fills it in.
+- `scripts/`: `setup-agent-readonly.sh`, `teardown-agent-readonly.sh`, and `lib.sh` with the shared settings. They pass `shellcheck -x`.
+- `AGENTS.md`: the house rules for the agent.
+
+## Tutorial
+
+The step-by-step walk-through is in [TUTORIAL.md](TUTORIAL.md).
