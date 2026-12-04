@@ -1,0 +1,22 @@
+{
+  "name": "onboarding-your-first-non-human-platform-engineer-slides",
+  "version": "0.1.0",
+  "description": "Onboarding your first non-human platform engineer: one onboarding week for an AI coding agent on a Pulumi infrastructure repo, with Pulumi ESC read-only access, house rules and Continuous Memory, Entire Trails with a Pulumi preview check, and a merge gate. 60-minute workshop deck.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md"
+  },
+  "devDependencies": {
+    "@pulumi/slidev-theme": "latest",
+    "@slidev/cli": "^0.50.0",
+    "@slidev/client": "^0.50.0",
+    "@slidev/types": "^0.50.0",
+    "mermaid": "^11.4.0",
+    "playwright-chromium": "^1.63.0",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.13"
+  }
+}
