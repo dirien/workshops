@@ -1,6 +1,6 @@
 # Slides: onboarding-your-first-non-human-platform-engineer
 
-Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 29 slides. Engin presents the Pulumi parts. Lizzie fills in the Entire placeholder slides herself.
+Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 30 slides. Engin presents the Pulumi parts. Lizzie fills in the Entire placeholder slides herself.
 
 Event page: [pulumi.com/events/onboarding-your-first-non-human-platform-engineer](https://www.pulumi.com/events/onboarding-your-first-non-human-platform-engineer/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops)
 
@@ -21,21 +21,30 @@ Each outcome has at least one slide. Those slides carry a small "What you'll lea
 
 ## Story
 
-One onboarding week for a new hire who happens to be an agent. Timing is in the presenter notes.
+One onboarding week for a new hire who happens to be an agent. The thread through the hour: the agent can see everything and change nothing on its own. Timing is in the presenter notes.
 
-1. Intro (5 min): cover, Engin's and Lizzie's speaker slides, the agenda with the big `StageMap`, "Your next platform engineer is an agent" (the abstract's five needs), and the repo it joins: acme-commerce on AWS (ALB, ECS Fargate, ECR; orders on 8080, inventory on 8081; DynamoDB `acme-orders-ledger`; one Pulumi IaC program in TypeScript).
-2. Day 1, scoped access (10 min, outcome 1): the ESC environment `agent-readonly` (OIDC through `fn::open::aws-login`, a role with `ReadOnlyAccess`, no imports), "Preview yes, up no" (live: `pulumi preview` succeeds, `pulumi up` fails with AccessDenied), and "Two identities, two jobs" (the agent vs the deploy identity `pulumi-idp/auth`, used by Pulumi Deployments).
-3. Day 2, house rules (10 min, outcome 2): the repo `AGENTS.md` (rules shortened from the workshop folder's `AGENTS.md`), the "Entire" section divider, then the Continuous Memory placeholder. Mostly Lizzie.
-4. Day 3, first task (10 min): Claude Code adds a CloudWatch alarm on the ALB 5xx count, previews under `agent-readonly` and opens an Entire Trail (live). Then the Pulumi Agents beat: a second non-human engineer that clones, pushes a branch and opens a trail.
-5. Day 4, code review (15 min, outcome 3): everything on one Entire Trail (intent, session, findings, preview check), the Mermaid flow (five steps: agent preview with `agent-readonly`, Entire Trail, Pulumi preview check and review stack, merge runs push-to-deploy `pulumi up` with `pulumi-idp/auth`, ECS Fargate), what Pulumi adds to the trail (live), the Trails placeholder, the agent-written code review placeholder, and the merge gate (no required checks listed, so any failing Pulumi check blocks).
-6. Day 5, the safe mistake (10 min, outcome 4): renaming the hash key of `acme-orders-ledger` reads as tidy-up (live); the preview shows a replace, a guard fails the check, the gate blocks the merge. Then the checklist (outcome 5) and Questions with the repo QR code.
+Every day has the same shape:
+
+1. A divider (`divider: true`).
+2. A Why + building blocks slide (`.wb` in `style.css`): on the left, why an agent needs this (two sentences and a punch line in `.wb__punch`); on the right, the building blocks that give it (`.wb__block`, one per click).
+3. Detail slides for the blocks that need more than one line.
+4. One short "Demo: ..." slide (`.watch` rows plus `DemoBadge`). It lists only what to watch for; the live demo and the notes carry the detail. Do not add terminal schematics or step-by-step demo slides.
+
+The days:
+
+1. Intro (5 min): cover, Engin's and Lizzie's speaker slides, the agenda with the big `StageMap`, "Your next platform engineer is an agent" (each need from the abstract mapped to its building block and day, then the thread), and the repo it joins: acme-commerce on AWS (ALB, ECS Fargate, ECR; orders on 8080, inventory on 8081; DynamoDB `acme-orders-ledger`; one Pulumi IaC program in TypeScript).
+2. Day 1, scoped access (10 min, outcome 1): why the agent can't have your credentials (blocks: ESC `agent-readonly`, OIDC + `ReadOnlyAccess`, `pulumi preview`, the deploy identity `pulumi-idp/auth`), the `agent-readonly` environment, then "Demo: preview yes, up no".
+3. Day 2, house rules (10 min, outcome 2): why the rules have to be written down (blocks: `AGENTS.md`, Continuous Memory, shared by every agent), the repo `AGENTS.md`, the "Entire" divider, then the Continuous Memory placeholder. Mostly Lizzie.
+4. Day 3, first task (8 min): why the first task is small (blocks: the agent loop: read the rules, change the program, preview under `agent-readonly`, open an Entire Trail; any agent runs the same loop), then "Demo: the first task" (Claude Code, and the same ticket in Pulumi Agents).
+5. Day 4, code review (15 min, outcome 3): why review needs more than the diff (blocks: intent, agent session, review agents and findings, preview check and review stack, merge gate), the Mermaid flow (five steps), "Demo: what Pulumi adds to the trail", the Trails placeholder, the agent-written code review placeholder, and the merge gate (no required checks listed, so any failing Pulumi check blocks).
+6. Day 5, the safe mistake (10 min, outcome 4): why mistakes must be safe, not impossible (blocks: the house rule, a guard in the program, the preview check, the merge gate), then "Demo: a rename that reads as tidy-up" (the `acme-orders-ledger` hash key diff, replace, failed check, blocked merge). Then the checklist (outcome 5) and Questions with the repo QR code.
 
 ## Lizzie placeholder convention
 
 - A placeholder slide starts with `<!-- LIZZIE: replace -->` as its first body line. `grep -n "LIZZIE: replace" slides.md` lists every open placeholder.
 - It shows a dashed frame (`.ph__box`) with cues from Entire's public docs, and the muted caption "Placeholder for Lizzie Siegle (Entire)" (`.ph__cap` with `!text-[var(--p-fg-muted)]`).
 - Three slides: Continuous Memory (Day 2), Entire Trails (Day 4), Reviewing agent-written code (Day 4: review agents Code review, Security review, Slop; and Gates).
-- Two smaller markers: `<!-- LIZZIE: replace photo -->` on her speaker slide (an initials block framed like a photo; drop a photo in `public/img/`), and the initials avatar on the Questions slide.
+- Lizzie's photo (`public/img/lizzie-siegle.jpg`) comes from the event page (`/images/people/lizzie-siegle.jpg` on pulumi.com). Her handles are still open on her speaker slide and the Questions slide.
 - Notes on placeholders cite only Entire's public docs and the Pulumi Entire integration page. Do not add Entire features that are not in those sources.
 - When Lizzie fills a slide, remove the marker comment and the caption, keep the presenter notes block at the end.
 
@@ -43,9 +52,9 @@ One onboarding week for a new hire who happens to be an agent. Timing is in the 
 
 - `routeAlias: stage-<name>` on the first slide of each section: `intro`, `day1` to `day5`, `wrap`. `components/StageMap.vue` holds the order and the labels ("Day 1 · access", "Day 2 · rules", "Day 3 · first task", "Day 4 · review", "Day 5 · safe mistake").
 - The agenda slide has `routeAlias: stage-map` and the day dividers have `divider: true`. Both render `<StageMap size="lg" />`, and `global-top.vue` hides the corner strip on them. The Entire divider also sets `divider: true`.
-- `components/DemoBadge.vue` marks the live demo slides (Day 1 preview/up, Day 3 first task, Pulumi Agents, Day 4 Pulumi on the trail, Day 5 rename).
+- `components/DemoBadge.vue` marks the five live demo slides, one per day (Day 2's demo is inside Lizzie's Continuous Memory slide). Their titles start with "Demo:".
 - `components/QRCode.vue` (copied from `neo-in-a-docker-sandbox/slides/`): the repo QR code on the Questions slide.
-- Terminal output on slides is a schematic (`pre.term`), shortened from the real CLI output. State is carried by a glyph and a word (✓, ✕), never by colour alone.
+- State is carried by a glyph and a word (✓, ✕), never by colour alone. `pre.term` (a terminal schematic) is still in `style.css` if a slide needs one.
 
 ## Rules
 

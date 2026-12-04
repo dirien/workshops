@@ -262,5 +262,27 @@ html {
 .ph__box .gpu-caption { font-size: 1.2rem; }
 .ph__cap { margin: 0 !important; font-family: var(--slidev-font-mono); font-size: 1rem !important; letter-spacing: 0.06em; text-align: center; }
 
-/* Initials avatar: stands in for a speaker photo, framed like one. */
-.avatar-initials { display: flex; align-items: center; justify-content: center; background: var(--p-bg-elevated); color: var(--p-primary); font-weight: 700; letter-spacing: -0.04em; }
+/* Why + building blocks: the first content slide of every day.
+   Left: why an agent needs it. Right: the blocks that give it. */
+.wb { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
+.wb__why { border-left: 5px solid var(--p-primary); padding-left: 1.8rem; }
+.wb__why .gpu-caption, .wb__blocks > .gpu-caption { font-size: 1.25rem; margin-bottom: 1.2rem; }
+.wb__why p { font-size: 1.75rem !important; line-height: 1.45 !important; margin: 0 0 1.2rem !important; }
+.wb__why p.wb__punch { font-weight: 700; color: var(--p-primary) !important; margin-top: 1.8rem !important; }
+.wb__blocks { display: flex; flex-direction: column; gap: 0.75rem; }
+.wb__block { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1.1rem; align-items: center; padding: 0.75rem 1.3rem; background: var(--p-bg-elevated); border: 1.5px solid color-mix(in srgb, var(--p-primary) 60%, var(--p-border)); border-radius: 14px; }
+.wb__icon { grid-row: span 2; font-size: 2.6rem; color: var(--p-primary); }
+.wb__name { font-size: 1.55rem; font-weight: 700; line-height: 1.3; }
+.wb__name code { font-size: 1.35rem; }
+.wb__role { font-size: 1.3rem; line-height: 1.35; color: var(--p-fg-muted); }
+.wb__role code { font-size: 1.15rem; }
+.wb__note { margin: 0.4rem 0 0 !important; font-size: 1.35rem !important; color: var(--p-fg-muted) !important; }
+
+/* Demo slides: what to watch for, one row per beat. The live demo carries the detail. */
+.watch { display: flex; flex-direction: column; }
+.watch__row { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.4rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--p-border); font-size: 1.7rem; }
+.watch__row code { font-size: 1.45rem; justify-self: start; }
+.watch__n { width: 2.8rem; height: 2.8rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--p-primary); color: #fff; font-weight: 700; font-size: 1.3rem; }
+.watch__res { font-family: var(--slidev-font-mono); font-size: 1.4rem; font-weight: 700; color: var(--p-fg-muted); white-space: nowrap; }
+.watch__res--ok { color: #1a7f52; }
+.watch__res--bad { color: #b42318; }
