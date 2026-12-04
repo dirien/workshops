@@ -1,0 +1,9 @@
+name: acme-commerce-infra
+description: >-
+  acme-commerce on AWS: the orders and inventory services on ECS Fargate behind
+  one Application Load Balancer, and a DynamoDB ledger for the safe-mistake demo.
+  The infrastructure repo an AI agent is onboarded onto in the workshop.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

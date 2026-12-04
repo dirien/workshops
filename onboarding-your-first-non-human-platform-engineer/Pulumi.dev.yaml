@@ -1,0 +1,14 @@
+# The stack imports a Pulumi ESC environment. ESC mints short-lived AWS
+# credentials through OIDC every time this stack runs, so no AWS key is stored
+# here or on the laptop. The organization is implied by the stack (<org>/dev).
+# `aws:region` is pinned: do not set a region on a provider or a resource.
+#
+# This file is for humans, who deploy. The agent previews the same stack with
+# Pulumi.dev.agent.yaml, which is this file without the import (see README.md).
+# Keep the `config:` blocks of the two files identical.
+# The Owner and Workshop tags default in index.ts; override them with
+# acme-commerce-infra:owner and acme-commerce-infra:workshop.
+environment:
+  - pulumi-idp/auth
+config:
+  aws:region: us-east-2
