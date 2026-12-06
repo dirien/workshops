@@ -1,7 +1,7 @@
 {
   "name": "onboarding-your-first-non-human-platform-engineer-slides",
   "version": "0.1.0",
-  "description": "Onboarding your first non-human platform engineer: one onboarding week for an AI coding agent on a Pulumi infrastructure repo, with Pulumi ESC read-only access, house rules and Continuous Memory, Entire Trails with a Pulumi preview check, and a merge gate. 60-minute workshop deck.",
+  "description": "Onboarding your first non-human platform engineer: one ticket through the agentic SDLC with Linear, a Pulumi Agent and Entire. 60-minute workshop deck.",
   "type": "module",
   "private": true,
   "scripts": {

@@ -4,7 +4,7 @@ import { useNav, useSlideContext } from '@slidev/client'
 
 // Corner stage strip. Hidden on the slides that own the whole canvas: the cover,
 // the end, and the slides that render the big strip themselves (the agenda slide,
-// detected by its routeAlias, and the day dividers, which set `divider: true`).
+// detected by its routeAlias, and the stage dividers, which set `divider: true`).
 //
 // In the live deck the slide context is the current slide. In export (print mode)
 // every slide renders at once with nav stuck at 1, so the slide's own context is

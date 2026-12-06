@@ -17,6 +17,7 @@ watchEffect(async () => {
   svg.value = await QRCode.toString(props.data, {
     type: 'svg',
     margin: 1,
+    errorCorrectionLevel: 'L', // fewer, larger modules: easier to scan from a video stream
     color: { dark, light: '#ffffff' },
   })
 })

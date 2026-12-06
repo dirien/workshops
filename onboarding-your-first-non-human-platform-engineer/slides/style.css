@@ -229,16 +229,17 @@ html {
 
 /* ── Onboarding deck additions ─────────────────────────────────────── */
 
-/* Section divider: the day dividers and the Entire divider. The Bedrock deck
-   scoped this per slide; here five dividers share it. */
+/* Section divider: the stage dividers. The Bedrock deck
+   scoped this per slide; here six dividers share it. */
 .sec { position: absolute; inset: 0; overflow: hidden; }
-.sec__lines { position: absolute; width: 30rem; height: auto; opacity: 0.55; pointer-events: none; }
+.sec__lines { position: absolute; width: 22rem; height: auto; opacity: 0.55; pointer-events: none; }
 .sec__lines--tr { top: 0; right: 0; }
 .sec__lines--bl { bottom: 0; left: 0; }
 .sec__inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 5rem; }
 .sec__inner h1 { text-wrap: balance; }
 .sec__kicker { font-family: var(--slidev-font-mono); font-size: 1.2rem !important; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--p-fg-muted) !important; margin: 0 0 1.2rem !important; }
 .sec__sub { font-size: 2rem !important; color: var(--p-fg-muted) !important; margin: 1.4rem 0 0 !important; }
+.sec__docs { margin-top: 2rem; }
 
 /* Outcome tag: which "What you'll learn" item a slide answers. */
 .outcome { position: absolute; left: 3.5rem; bottom: 1.4rem; font-family: var(--slidev-font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-fg-muted); }
@@ -262,7 +263,7 @@ html {
 .ph__box .gpu-caption { font-size: 1.2rem; }
 .ph__cap { margin: 0 !important; font-family: var(--slidev-font-mono); font-size: 1rem !important; letter-spacing: 0.06em; text-align: center; }
 
-/* Why + building blocks: the first content slide of every day.
+/* Why + building blocks: used in Hire, Build, Review and Guardrail.
    Left: why an agent needs it. Right: the blocks that give it. */
 .wb { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
 .wb__why { border-left: 5px solid var(--p-primary); padding-left: 1.8rem; }
