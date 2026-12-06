@@ -152,9 +152,9 @@ PULUMI_ACCESS_TOKEN="$AGENT_PULUMI_TOKEN" \
 
 ### 1.2 Apply as the agent: denied
 
-**Goal:** show that the same credentials cannot write.
+**Goal:** show that the same credentials cannot write, at two layers: Pulumi Cloud refuses the update, and AWS refuses a direct write.
 
-**Commands:** change the `Owner` tag for a moment, so `up` has a write to make. Do not use the ledger key for this: the ledger is protected on `dev`, so that change fails at preview, before any AWS call.
+**Commands:** change the `Owner` tag for a moment, so `up` has a change to make. Do not use the ledger key for this: the ledger is protected on `dev`, so that change fails at preview.
 
 ```bash
 pulumi config set --stack dev --config-file Pulumi.dev.agent.yaml owner agent-was-here
@@ -164,18 +164,7 @@ PULUMI_ACCESS_TOKEN="$AGENT_PULUMI_TOKEN" \
 git checkout -- Pulumi.dev.agent.yaml
 ```
 
-**Show on screen:** the plan (tag updates only), then the error.
-
-**Expected result:** the update fails on the first tag write:
-
-```text
-error: ... api error AccessDenied: User: arn:aws:sts::<account>:assumed-role/acme-agent-readonly/acme-agent-readonly
-is not authorized to perform: <service>:TagResource ...
-```
-
-The action depends on the resource that Pulumi updates first, for example `ec2:CreateTags` or `dynamodb:TagResource`. The `git checkout` reverts the config, because the `config:` blocks of the two files must stay identical. Say: who can apply? Only Pulumi Deployments with `pulumi-idp/auth`, after a merge. That is Day 4.
-
-**Fallback:** a direct write with the same credentials (README.md, "Apply as the agent: denied"):
+Then try the write directly against AWS with the same credentials:
 
 ```bash
 PULUMI_ACCESS_TOKEN="$AGENT_PULUMI_TOKEN" \
@@ -183,7 +172,23 @@ PULUMI_ACCESS_TOKEN="$AGENT_PULUMI_TOKEN" \
   aws dynamodb delete-table --table-name "$(pulumi stack output tableName --stack dev)"
 ```
 
-It fails with `AccessDenied` on `dynamodb:DeleteTable`.
+**Show on screen:** the `up` error from Pulumi Cloud, then the `AccessDenied` from AWS.
+
+**Expected result:** the agent's token can only read and preview the stack (README.md, "Give the agent a Pulumi token"). It has no stack write, so Pulumi Cloud refuses the update with a 403 permission error before any AWS call. The CLI may show the preview first. Nothing changes in AWS or in the stack state. Note the exact error text in the Day 0 rehearsal; it depends on the token type and the CLI version.
+
+The direct write reaches AWS and fails there:
+
+```text
+An error occurred (AccessDeniedException) when calling the DeleteTable operation:
+User: arn:aws:sts::<account>:assumed-role/acme-agent-readonly/acme-agent-readonly
+is not authorized to perform: dynamodb:DeleteTable ...
+```
+
+The `git checkout` reverts the config, because the `config:` blocks of the two files must stay identical. Say: two locks, and the agent has the key to neither. Who can apply? Only Pulumi Deployments with `pulumi-idp/auth`, after a merge. That is Day 4.
+
+Do not give the agent token stack write to make `up` reach AWS. That breaks the least-privilege story of Day 1.
+
+**Fallback:** the slide "Demo: preview yes, up no" and both errors from your Day 0 rehearsal.
 
 ### 1.3 Install and link the Pulumi plugin for Entire (capability 1)
 

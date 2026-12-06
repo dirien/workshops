@@ -109,7 +109,7 @@ pulumi env run <org>/onboarding-agent/agent-readonly -- \
 
 ### Apply as the agent: denied
 
-Make a change that `up` must write to AWS. Do not use the ledger's hash key for this: the ledger is protected on `dev`, so that change fails at preview, before any AWS call (see "The safe mistake"). Change the `Owner` tag in the agent's config for a moment instead. Every resource gets the tag from `defaultTags`, so the plan updates the tags of every taggable resource:
+The agent is stopped at two layers. First, its Pulumi token can only read and preview the stack, so Pulumi Cloud refuses any update. Change the `Owner` tag in the agent's config for a moment, so `up` has a change to make. Do not use the ledger's hash key for this: the ledger is protected on `dev`, so that change fails at preview (see "The safe mistake").
 
 ```bash
 pulumi config set --stack dev --config-file Pulumi.dev.agent.yaml owner agent-was-here
@@ -117,25 +117,26 @@ pulumi env run <org>/onboarding-agent/agent-readonly -- \
   pulumi up --stack dev --config-file Pulumi.dev.agent.yaml
 ```
 
-The preview step shows the plan: tag updates, nothing else. The update then fails, because AWS refuses the first tag write:
-
-```text
-error: ... api error AccessDenied: User: arn:aws:sts::<account>:assumed-role/acme-agent-readonly/acme-agent-readonly
-is not authorized to perform: <service>:TagResource ...
-```
-
-The action in the error depends on the resource that Pulumi updates first, for example `ec2:CreateTags` or `dynamodb:TagResource`. Revert the config, because the `config:` blocks of `Pulumi.dev.yaml` and `Pulumi.dev.agent.yaml` must stay identical:
+The CLI may show the preview, but the update is refused by Pulumi Cloud with a 403 permission error, because the token has no write access to the stack. No AWS call is made and nothing changes. The exact text depends on the token type and the CLI version. Revert the config, because the `config:` blocks of `Pulumi.dev.yaml` and `Pulumi.dev.agent.yaml` must stay identical:
 
 ```bash
 git checkout -- Pulumi.dev.agent.yaml
 ```
 
-If the stack has no pending changes, `up` has nothing to do and nothing is denied. AWS refuses direct writes the same way:
+Second, the AWS credentials are read-only. A direct write with them reaches AWS and is refused there:
 
 ```bash
 pulumi env run <org>/onboarding-agent/agent-readonly -- \
   aws dynamodb delete-table --table-name "$(pulumi stack output tableName)"
 ```
+
+```text
+An error occurred (AccessDeniedException) when calling the DeleteTable operation:
+User: arn:aws:sts::<account>:assumed-role/acme-agent-readonly/acme-agent-readonly
+is not authorized to perform: dynamodb:DeleteTable ...
+```
+
+Do not give the agent token stack write to make `up` reach AWS. Keep both layers.
 
 ### The safe mistake
 
