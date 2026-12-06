@@ -296,15 +296,15 @@ divider: true
 <div class="big-code">
 
 ```yaml
-# ESC environment: <org>/<project>/agent-readonly
+# ESC environment: <org>/onboarding-agent/agent-readonly
 # No imports. Nothing in here can write.
 values:
   aws:
     login:
       fn::open::aws-login:
         oidc:
-          roleArn: arn:aws:iam::<account>:role/agent-readonly
-          sessionName: coding-agent
+          roleArn: arn:aws:iam::<account>:role/acme-agent-readonly
+          sessionName: acme-agent-readonly
   environmentVariables:
     AWS_ACCESS_KEY_ID: ${aws.login.accessKeyId}
     AWS_SECRET_ACCESS_KEY: ${aws.login.secretAccessKey}
@@ -320,11 +320,11 @@ values:
   </div>
   <div class="gpu-card gpu-card--primary" v-click="2">
     <div class="gpu-caption gpu-caption--accent">ReadOnlyAccess</div>
-    <p class="!mt-3 !mb-0">The role has the AWS managed policy <code>ReadOnlyAccess</code> and nothing else.</p>
+    <p class="!mt-3 !mb-0">The role has the AWS managed policy <code>ReadOnlyAccess</code> and nothing else. It can't write, but it can read data.</p>
   </div>
   <div class="gpu-card gpu-card--primary" v-click="3">
-    <div class="gpu-caption gpu-caption--accent">No write imports</div>
-    <p class="!mt-3 !mb-0">It does not import <code>pulumi-idp/auth</code> or anything that can deploy.</p>
+    <div class="gpu-caption gpu-caption--accent">No path to write credentials</div>
+    <p class="!mt-3 !mb-0">The agent's Pulumi token can't open <code>pulumi-idp/auth</code>, and it previews with <code>Pulumi.dev.agent.yaml</code>, which imports nothing.</p>
   </div>
 </div>
 
@@ -335,7 +335,9 @@ values:
 <!--
 - This is the whole environment. One provider: aws-login with OIDC. Pulumi ESC presents its OIDC token to AWS, AWS checks the trust policy, and hands back credentials that expire.
 - The role it assumes has one policy attached: the AWS managed ReadOnlyAccess. It can describe and list everything the program touches. It cannot create, change or delete anything.
-- The important line is the one that is missing: no imports. Our deploy identity lives in pulumi-idp/auth. This environment does not import it, so nothing with write access can leak in.
+- Caveat, say it out loud: ReadOnlyAccess also reads data. It includes dynamodb:Scan and GetItem, s3:GetObject, logs:GetLogEvents and ssm:GetParameter, so the agent could read every row in acme-orders-ledger. We use it here to keep the demo short. For your own agent, start from ViewOnlyAccess or a scoped policy with only the Describe, List and Get control-plane actions your program needs for preview and refresh.
+- The important line is the one that is missing: no imports. Our deploy identity lives in pulumi-idp/auth. This environment does not import it.
+- That alone is not the boundary. pulumi preview also opens the stack's own environment, and Pulumi.dev.yaml imports pulumi-idp/auth. So two more things hold: the agent's Pulumi token has no access to pulumi-idp/auth, and the agent previews the same dev stack with --config-file Pulumi.dev.agent.yaml, which has the same config and no import. Only Pulumi Deployments opens pulumi-idp/auth.
 - The trust policy on the role is scoped to this one environment, so another environment cannot assume it.
 - The environment file and the setup script are in the workshop folder.
 -->
@@ -347,8 +349,8 @@ values:
 <div class="demo-row"><DemoBadge kind="live" /> the agent's terminal, under <code>agent-readonly</code></div>
 
 <div class="watch">
-  <div class="watch__row"><span class="watch__n">1</span><code>pulumi env run …/agent-readonly -- pulumi preview</code><span class="watch__res watch__res--ok">✓ plan</span></div>
-  <div class="watch__row"><span class="watch__n">2</span><code>pulumi env run …/agent-readonly -- pulumi up</code><span class="watch__res watch__res--bad">✕ AccessDenied</span></div>
+  <div class="watch__row"><span class="watch__n">1</span><code>pulumi env run …/agent-readonly -- pulumi preview --config-file Pulumi.dev.agent.yaml</code><span class="watch__res watch__res--ok">✓ plan</span></div>
+  <div class="watch__row"><span class="watch__n">2</span><code>pulumi env run …/agent-readonly -- pulumi up --config-file Pulumi.dev.agent.yaml</code><span class="watch__res watch__res--bad">✕ AccessDenied</span></div>
   <div class="watch__row"><span class="watch__n">3</span><span>Who can apply? Only Pulumi Deployments with <code>pulumi-idp/auth</code>, after merge</span><span class="watch__res">→ Day 4</span></div>
 </div>
 
@@ -356,11 +358,12 @@ values:
 
 <!--
 - Live demo, about three minutes. Same terminal, same program, same stack. Only the command changes.
+- Setup: the agent's own PULUMI_ACCESS_TOKEN can open onboarding-agent/agent-readonly and preview the dev stack, and has no access to pulumi-idp/auth. Both commands pass --config-file Pulumi.dev.agent.yaml: the same config as Pulumi.dev.yaml without the pulumi-idp/auth import, so the only AWS credentials in the run are the read-only ones.
 - pulumi preview reads the current state from AWS and computes the plan. It succeeds.
-- pulumi up tries to call ECS UpdateService. AWS answers AccessDenied for the assumed role agent-readonly/coding-agent. Nothing changed.
-- Show the stack's environment in Pulumi Cloud: it imports pulumi-idp/auth, and only Pulumi Deployments runs with it.
+- pulumi up tries its first write call, for example DynamoDB DeleteTable after the hash key rename. AWS answers AccessDenied for the assumed role acme-agent-readonly. Nothing changed.
+- Show the stack's own config in the repo: Pulumi.dev.yaml imports pulumi-idp/auth, and only Pulumi Deployments runs with it. The agent's token can't open it.
 - Takeaway one: give the agent an environment that can preview production and never apply it.
-- Commands are in TUTORIAL.md, Day 1.
+- Commands are in the workshop README.md, "Read-only agent environment", and in TUTORIAL.md, Day 1.
 -->
 
 ---
