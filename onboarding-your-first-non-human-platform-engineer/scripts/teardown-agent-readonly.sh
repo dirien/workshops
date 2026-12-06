@@ -18,6 +18,7 @@ fi
 
 say "IAM role $ROLE_NAME"
 if aws iam get-role --role-name "$ROLE_NAME" >/dev/null 2>&1; then
+  aws iam delete-role-policy --role-name "$ROLE_NAME" --policy-name "$DENY_POLICY_NAME" 2>/dev/null || true
   aws iam detach-role-policy --role-name "$ROLE_NAME" --policy-arn "$READONLY_POLICY_ARN" 2>/dev/null || true
   aws iam delete-role --role-name "$ROLE_NAME"
   echo "deleted"

@@ -10,6 +10,28 @@ ESC_NAME="${AGENT_ESC_NAME:-agent-readonly}"
 ROLE_NAME="${AGENT_ROLE_NAME:-acme-agent-readonly}"
 REGION="${AWS_REGION:-us-east-2}"   # matches aws:region in Pulumi.dev.yaml
 READONLY_POLICY_ARN="arn:aws:iam::aws:policy/ReadOnlyAccess"
+# ReadOnlyAccess also allows data-plane reads (object contents, table items,
+# parameters, secrets, log events). Preview needs none of them, so an inline
+# policy on the role denies them: the agent can look at infrastructure, not data.
+DENY_POLICY_NAME="deny-data-plane-reads"
+DENY_POLICY_DOCUMENT='{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Sid": "DenyDataPlaneReads",
+    "Effect": "Deny",
+    "Action": [
+      "s3:GetObject*",
+      "dynamodb:GetItem", "dynamodb:BatchGetItem", "dynamodb:Query", "dynamodb:Scan",
+      "dynamodb:GetRecords", "dynamodb:PartiQLSelect",
+      "ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath",
+      "secretsmanager:GetSecretValue",
+      "logs:GetLogEvents", "logs:FilterLogEvents", "logs:StartQuery", "logs:GetQueryResults",
+      "kinesis:GetRecords",
+      "sqs:ReceiveMessage"
+    ],
+    "Resource": "*"
+  }]
+}'
 OIDC_HOST="api.pulumi.com/oidc"     # the issuer ESC signs its OIDC tokens with
 
 say() { printf '\n==> %s\n' "$*"; }

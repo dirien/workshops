@@ -20,7 +20,7 @@ flowchart LR
   ALB -- "/orders*" --> Orders[orders :8080]
   ALB -- "/products*, /reservations*" --> Inventory[inventory :8081]
   Orders -- "INVENTORY_URL via Service Connect" --> Inventory
-  Agent -- "pulumi env run agent-readonly" --> ESC[ESC OIDC] --> Role[IAM role ReadOnlyAccess]
+  Agent -- "pulumi env run agent-readonly" --> ESC[ESC OIDC] --> Role[IAM role ReadOnlyAccess, no data reads]
   Role -- preview only --> AWS
 ```
 
@@ -59,7 +59,7 @@ The images are built from the git ref in `acmeRef` (default `main`). To build an
 
 ## Read-only agent environment
 
-The agent gets its own ESC environment, `<org>/onboarding-agent/agent-readonly`. It assumes the IAM role `acme-agent-readonly` through OIDC. The role has only the AWS managed policy `ReadOnlyAccess`. Its trust policy accepts only tokens for that one environment: audience `aws:<org>`, subject `pulumi:environments:org:<org>:env:onboarding-agent/agent-readonly`. The environment imports nothing, so it cannot reach `pulumi-idp/auth`.
+The agent gets its own ESC environment, `<org>/onboarding-agent/agent-readonly`. It assumes the IAM role `acme-agent-readonly` through OIDC. The role has the AWS managed policy `ReadOnlyAccess` plus an inline policy, `deny-data-plane-reads`. `ReadOnlyAccess` alone would also let the agent read data: S3 objects, DynamoDB items, SSM parameters, secrets and log events. Preview needs none of that, so the inline policy denies it. The agent can look at the infrastructure, not at the data in it. Its trust policy accepts only tokens for that one environment: audience `aws:<org>`, subject `pulumi:environments:org:<org>:env:onboarding-agent/agent-readonly`. The environment imports nothing, so it cannot reach `pulumi-idp/auth`.
 
 ### Set it up (once, by a human)
 
@@ -67,7 +67,7 @@ The agent gets its own ESC environment, `<org>/onboarding-agent/agent-readonly`.
 pulumi env run pulumi-idp/auth -- ./scripts/setup-agent-readonly.sh
 ```
 
-The script makes sure the `api.pulumi.com/oidc` provider exists in the account. It creates or updates the role and attaches `ReadOnlyAccess`. Then it creates or updates the ESC environment from `esc/agent-readonly.yaml`. At the end it prints the role ARN and the environment name. You can run it again safely. To change the names, set `AGENT_ESC_PROJECT`, `AGENT_ESC_NAME` or `AGENT_ROLE_NAME`.
+The script makes sure the `api.pulumi.com/oidc` provider exists in the account. It creates or updates the role, attaches `ReadOnlyAccess` and puts the inline deny policy. Then it creates or updates the ESC environment from `esc/agent-readonly.yaml`. At the end it prints the role ARN and the environment name. You can run it again safely. To change the names, set `AGENT_ESC_PROJECT`, `AGENT_ESC_NAME` or `AGENT_ROLE_NAME`.
 
 ### Give the agent a Pulumi token
 
@@ -133,7 +133,3 @@ The teardown script removes the ESC environment and the role. It leaves the shar
 - `esc/agent-readonly.yaml`: the read-only ESC environment template. The setup script fills it in.
 - `scripts/`: `setup-agent-readonly.sh`, `teardown-agent-readonly.sh`, and `lib.sh` with the shared settings. They pass `shellcheck -x`.
 - `AGENTS.md`: the house rules for the agent.
-
-## Tutorial
-
-The step-by-step walk-through is in [TUTORIAL.md](TUTORIAL.md).

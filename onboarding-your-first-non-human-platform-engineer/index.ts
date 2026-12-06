@@ -104,6 +104,9 @@ const acmeRef = config.get("acmeRef") ?? "main";
 
 function buildImage(service: "orders" | "inventory"): dockerBuild.Image {
     return new dockerBuild.Image(service, {
+        // Build and push only on `pulumi up`. The agent previews with read-only
+        // credentials and may have no Docker daemon, so preview must not build.
+        buildOnPreview: false,
         context: { location: `https://github.com/${acmeRepo}.git#${acmeRef}` },
         dockerfile: {
             location: `https://raw.githubusercontent.com/${acmeRepo}/${acmeRef}/services/${service}/Dockerfile`,

@@ -1,6 +1,6 @@
 # onboarding-your-first-non-human-platform-engineer
 
-House rules for the infrastructure of acme-commerce (https://github.com/dirien/acme-commerce). You are the new platform engineer: read this before your first change. `README.md` is the reference; `TUTORIAL.md` is the walk-through.
+House rules for the infrastructure of acme-commerce (https://github.com/dirien/acme-commerce). You are the new platform engineer: read this before your first change. `README.md` is the reference.
 
 ## How to work here
 

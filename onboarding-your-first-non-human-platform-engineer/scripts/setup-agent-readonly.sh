@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Creates the read-only identity for the AI agent: an IAM role with ReadOnlyAccess
+# and an inline deny for data-plane reads (see lib.sh),
 # that only the ESC environment <org>/onboarding-agent/agent-readonly can assume
 # (OIDC), and that ESC environment. Safe to run again: it updates what exists.
 # Run it once, by a human, with admin credentials from ESC:
@@ -43,7 +44,7 @@ trust_policy="$(cat <<JSON
 JSON
 )"
 
-say "IAM role $ROLE_NAME (ReadOnlyAccess, trusted by $env_name)"
+say "IAM role $ROLE_NAME (ReadOnlyAccess minus data-plane reads, trusted by $env_name)"
 if aws iam get-role --role-name "$ROLE_NAME" >/dev/null 2>&1; then
   aws iam update-assume-role-policy --role-name "$ROLE_NAME" --policy-document "$trust_policy"
   echo "updated trust policy"
@@ -57,6 +58,8 @@ else
   echo "created"
 fi
 aws iam attach-role-policy --role-name "$ROLE_NAME" --policy-arn "$READONLY_POLICY_ARN"
+aws iam put-role-policy --role-name "$ROLE_NAME" --policy-name "$DENY_POLICY_NAME" \
+  --policy-document "$DENY_POLICY_DOCUMENT"
 role_arn="$(aws iam get-role --role-name "$ROLE_NAME" --query Role.Arn --output text)"
 
 say "ESC environment $env_name"
