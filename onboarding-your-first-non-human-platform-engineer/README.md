@@ -24,6 +24,25 @@ flowchart LR
   Role -- preview only --> AWS
 ```
 
+## Tutorial
+
+The presenter runs the session from [TUTORIAL.md](TUTORIAL.md). It follows the onboarding week of the slides: a prep step the day before (Day 0), then Day 1 to Day 5. Each step has a goal, the commands, what to show on screen, the expected result and a fallback. Every capability of the [Pulumi plugin for Entire](https://www.pulumi.com/docs/integrations/version-control/entire/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops) has its own step. The tutorial ends with the five-step onboarding checklist.
+
+## What we expect from the Entire segment
+
+Lizzie Siegle (Entire) presents the Entire side. Her part must cover:
+
+- Continuous Memory: the house rules and decisions that every new agent session starts with, next to `AGENTS.md`.
+- Trails: the trail as the unit of review for agent-written code, from intent to diff to agent session.
+- Review agents: the Code review, Security review and Slop presets, their scores and their findings.
+- Gates: the merge requirements of a trail, and how the Pulumi check is one of them.
+
+Her steps in `TUTORIAL.md` are the `> LIZZIE:` callouts:
+
+- Day 2, "Continuous Memory".
+- Day 4, "Trails, review agents and Gates".
+- Day 5, optional: record the lesson of the safe mistake in Continuous Memory.
+
 ## Prerequisites
 
 - A [Pulumi Cloud](https://app.pulumi.com/signup?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops) account and the Pulumi CLI. Set the organization with `export PULUMI_ORG=<org>` or `pulumi org set-default <org>`.
@@ -90,32 +109,61 @@ pulumi env run <org>/onboarding-agent/agent-readonly -- \
 
 ### Apply as the agent: denied
 
-Make a change, for example rename the ledger's hash key in `index.ts`. Then try to apply it with the same credentials:
+The agent is stopped at two layers. First, its Pulumi token can only read and preview the stack, so Pulumi Cloud refuses any update. Change the `Owner` tag in the agent's config for a moment, so `up` has a change to make. Do not use the ledger's hash key for this: the ledger is protected on `dev`, so that change fails at preview (see "The safe mistake").
 
 ```bash
+pulumi config set --stack dev --config-file Pulumi.dev.agent.yaml owner agent-was-here
 pulumi env run <org>/onboarding-agent/agent-readonly -- \
   pulumi up --stack dev --config-file Pulumi.dev.agent.yaml
 ```
 
-The preview step shows the plan. The update then fails, because AWS refuses the first write call:
+The CLI may show the preview, but the update is refused by Pulumi Cloud with a 403 permission error, because the token has no write access to the stack. No AWS call is made and nothing changes. The exact text depends on the token type and the CLI version. Revert the config, because the `config:` blocks of `Pulumi.dev.yaml` and `Pulumi.dev.agent.yaml` must stay identical:
 
-```text
-error: ... api error AccessDenied: User: arn:aws:sts::<account>:assumed-role/acme-agent-readonly/acme-agent-readonly
-is not authorized to perform: dynamodb:DeleteTable ...
+```bash
+git checkout -- Pulumi.dev.agent.yaml
 ```
 
-If the stack has no pending changes, `up` has nothing to do and nothing is denied. AWS refuses direct writes the same way:
+Second, the AWS credentials are read-only. A direct write with them reaches AWS and is refused there:
 
 ```bash
 pulumi env run <org>/onboarding-agent/agent-readonly -- \
   aws dynamodb delete-table --table-name "$(pulumi stack output tableName)"
 ```
 
+```text
+An error occurred (AccessDeniedException) when calling the DeleteTable operation:
+User: arn:aws:sts::<account>:assumed-role/acme-agent-readonly/acme-agent-readonly
+is not authorized to perform: dynamodb:DeleteTable ...
+```
+
+Do not give the agent token stack write to make `up` reach AWS. Keep both layers.
+
 ### The safe mistake
 
-The table `acme-orders-ledger-<stack>` is there to be broken. Rename its `hashKey` (and the matching attribute) in `index.ts`. The change is one line and looks harmless in code review. `pulumi preview` shows the truth: `replace`, delete then create, so the database is lost. The table has no `protect` on purpose. With `protect`, preview would stop with an error, and the plan would not show the replace.
+The table `acme-orders-ledger-<stack>` is there to be broken. In `index.ts`, rename its `hashKey` and the matching attribute, for example from `orderId` to `id`. The change is two adjacent lines and looks harmless in code review. DynamoDB cannot change a key schema in place, so Pulumi must replace the table: delete it, then create an empty one. The database is lost.
+
+On `dev`, the ledger has `protect` set. `pulumi preview` fails with an error that names the replace:
+
+```text
+error: unable to replace resource "urn:pulumi:dev::acme-commerce-infra::aws:dynamodb/table:Table::ledger"
+as it is currently marked for protection. ...
+```
+
+On an Entire trail, that error fails the Pulumi preview check, and the merge gate blocks the merge. On any other stack, for example a review stack, `protect` is not set, so the preview shows the plain `replace`, delete then create. `TUTORIAL.md`, Day 5, runs this demo.
+
+The protection takes effect after one `pulumi up` on `dev`. That update only sets the protect flag in the state. It does not replace the table.
 
 ## Teardown
+
+The ledger is protected on `dev`, and `pulumi destroy` stops at a protected resource. Remove the protection in the state first. Find the URN of the ledger, then unprotect it:
+
+```bash
+pulumi stack --stack dev --show-urns | grep 'aws:dynamodb/table:Table::ledger'
+pulumi env run pulumi-idp/auth -- pulumi state unprotect --stack dev \
+  'urn:pulumi:dev::acme-commerce-infra::aws:dynamodb/table:Table::ledger'
+```
+
+Then remove the agent environment and the stack:
 
 ```bash
 pulumi env run pulumi-idp/auth -- ./scripts/teardown-agent-readonly.sh
@@ -133,3 +181,4 @@ The teardown script removes the ESC environment and the role. It leaves the shar
 - `esc/agent-readonly.yaml`: the read-only ESC environment template. The setup script fills it in.
 - `scripts/`: `setup-agent-readonly.sh`, `teardown-agent-readonly.sh`, and `lib.sh` with the shared settings. They pass `shellcheck -x`.
 - `AGENTS.md`: the house rules for the agent.
+- `TUTORIAL.md`: the presenter's step-by-step demo for the workshop.

@@ -309,23 +309,29 @@ const orders = new awsx.ecs.FargateService("orders", {
 // The safe mistake.
 //
 // The app does not use this table. It is here to be broken in a code review.
-// DynamoDB cannot change a table's key schema in place, so a one-line change
-// such as renaming the hash key ("orderId" -> "id") makes `pulumi preview` show
-//     -+  aws:dynamodb:Table  ledger  replace  [diff: ~hashKey]
-// i.e. delete the table, then create an empty one. The diff looks harmless;
-// the preview shows that it would delete the database. That is the gate the
-// agent must stop at and hand to a human (see AGENTS.md).
+// DynamoDB cannot change a table's key schema in place, so a small change such
+// as renaming the hash key and its attribute ("orderId" -> "id") makes Pulumi
+// plan a replace: delete the table, then create an empty one. The diff looks
+// harmless; the plan shows that it would delete the database. That is the gate
+// the agent must stop at and hand to a human (see AGENTS.md).
 //
-// `protect` is deliberately NOT set: with it, preview would fail with an error
-// instead of showing the replace. deleteBeforeReplace is required because the
-// table has a fixed name, and it makes the delete step explicit in the plan.
+// deleteBeforeReplace is required because the table has a fixed name, and it
+// makes the delete step explicit in the plan.
+//
+// `protect` is the guard, on `dev` only. On `dev` it turns a replace into a
+// preview error ("unable to replace resource ... marked for protection"), so
+// the Pulumi preview check on the Entire trail fails and the merge gate blocks
+// the merge (TUTORIAL.md, Day 5). Review stacks (trail stacks) are not
+// protected, so their preview shows the plain `replace`, and the integration
+// can destroy them on merge or close. Unprotect before `pulumi destroy` on
+// `dev` (README.md, Teardown).
 // ---------------------------------------------------------------------------
 const ledger = new aws.dynamodb.Table("ledger", {
     name: `acme-orders-ledger-${stack}`,
     billingMode: "PAY_PER_REQUEST",
     hashKey: "orderId",
     attributes: [{ name: "orderId", type: "S" }],
-}, { ...opts, deleteBeforeReplace: true });
+}, { ...opts, deleteBeforeReplace: true, protect: stack === "dev" });
 
 // The $default stage serves at the API root. apiEndpoint has no trailing slash,
 // so `$URL/products` works. Waiting on the stage keeps the URL from appearing

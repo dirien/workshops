@@ -350,8 +350,9 @@ values:
 
 <div class="watch">
   <div class="watch__row"><span class="watch__n">1</span><code>pulumi env run …/agent-readonly -- pulumi preview --config-file Pulumi.dev.agent.yaml</code><span class="watch__res watch__res--ok">✓ plan</span></div>
-  <div class="watch__row"><span class="watch__n">2</span><code>pulumi env run …/agent-readonly -- pulumi up --config-file Pulumi.dev.agent.yaml</code><span class="watch__res watch__res--bad">✕ AccessDenied</span></div>
-  <div class="watch__row"><span class="watch__n">3</span><span>Who can apply? Only Pulumi Deployments with <code>pulumi-idp/auth</code>, after merge</span><span class="watch__res">→ Day 4</span></div>
+  <div class="watch__row"><span class="watch__n">2</span><code>pulumi env run …/agent-readonly -- pulumi up --config-file Pulumi.dev.agent.yaml</code><span class="watch__res watch__res--bad">✕ 403, no stack write</span></div>
+  <div class="watch__row"><span class="watch__n">3</span><code>pulumi env run …/agent-readonly -- aws dynamodb delete-table …</code><span class="watch__res watch__res--bad">✕ AccessDenied</span></div>
+  <div class="watch__row"><span class="watch__n">4</span><span>Who can apply? Only Pulumi Deployments with <code>pulumi-idp/auth</code>, after merge</span><span class="watch__res">→ Day 4</span></div>
 </div>
 
 <div class="outcome">What you'll learn · 1</div>
@@ -360,7 +361,8 @@ values:
 - Live demo, about three minutes. Same terminal, same program, same stack. Only the command changes.
 - Setup: the agent's own PULUMI_ACCESS_TOKEN can open onboarding-agent/agent-readonly and preview the dev stack, and has no access to pulumi-idp/auth. Both commands pass --config-file Pulumi.dev.agent.yaml: the same config as Pulumi.dev.yaml without the pulumi-idp/auth import, so the only AWS credentials in the run are the read-only ones.
 - pulumi preview reads the current state from AWS and computes the plan. It succeeds.
-- pulumi up tries its first write call, for example DynamoDB DeleteTable after the hash key rename. AWS answers AccessDenied for the assumed role acme-agent-readonly. Nothing changed.
+- pulumi up is refused by Pulumi Cloud with a 403: the agent token can read and preview the stack, but has no write access to it. No AWS call is made. Nothing changed.
+- A direct write with the same AWS credentials, aws dynamodb delete-table, reaches AWS. AWS answers AccessDenied for the assumed role acme-agent-readonly. Two locks, and the agent has the key to neither.
 - Show the stack's own config in the repo: Pulumi.dev.yaml imports pulumi-idp/auth, and only Pulumi Deployments runs with it. The agent's token can't open it.
 - Takeaway one: give the agent an environment that can preview production and never apply it.
 - Commands are in the workshop README.md, "Read-only agent environment", and in TUTORIAL.md, Day 1.
