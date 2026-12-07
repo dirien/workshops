@@ -48,7 +48,7 @@ There are no AWS keys. The two Entire logins are service account secrets in Pulu
 Two limits to know before you copy this setup:
 
 - **Trail previews run the code on the branch with the deploy credentials.** Whoever can push a branch can run code with them, and that includes the agent. The two badges don't cover this path. For a real production stack, give trail previews read-only credentials and run review stacks in a separate AWS account.
-- **The plugin's access to the repository is enough to merge.** Turn on Entire's [Human Review gate](https://docs.entire.com/guides/trails/gates), so that the agent can't merge its own trail.
+- **The plugin's access to the repository is enough to merge.** Turn on Entire's [Approvals gate](https://docs.entire.com/guides/trails/gates), so that the agent can't merge its own trail.
 
 ## The agent's session and memory
 

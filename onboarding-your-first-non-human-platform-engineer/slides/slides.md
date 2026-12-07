@@ -863,7 +863,7 @@ speaker: lizzie
     <div class="gpu-caption gpu-caption--muted">Entire · Settings › Gates</div>
     <div class="gate__row"><span>Pulumi plugin gate</span><span class="gate__on">on</span></div>
     <div class="gate__row"><span>Required checks</span><span class="gate__val">none listed</span></div>
-    <div class="gate__row"><span>Human review</span><span class="gate__on">1 approval</span></div>
+    <div class="gate__row"><span>Approvals</span><span class="gate__on">1 approval</span></div>
     <div class="gate__row gate__row--dim"><span>→ any failing Pulumi check blocks the merge</span></div>
   </div>
   <div class="flex flex-col gap-5">
@@ -895,7 +895,7 @@ speaker: lizzie
 - Back to Engin. The review findings tell you what the review agents think. The gate decides whether anyone can merge.
 - Pulumi reports each preview, update and destroy as a check on the commit. Each stack and operation gets its own check.
 - Merge gates are set per repository in Entire under Settings, Gates. When the Pulumi plugin's gate lists no required checks, any failing Pulumi check blocks the merge. To block only on some stacks or operations, list them under Required checks, or turn the gate off.
-- Human review: one approval, the author's own does not count, and a new push resets it. Without this gate, the agent's own access to the repository would be enough to merge its own trail. Turn it on before the session (TUTORIAL.md, "The day before").
+- Approvals (the Entire docs call this gate Human Review): one approval, the author's own does not count, and a new push resets it. Without this gate, the agent's own access to the repository would be enough to merge its own trail. Turn it on before the session (TUTORIAL.md, "The day before").
 - For the workshop we leave the list empty: if any preview fails, nobody merges. Hold on to that for the second ticket.
 - Source: pulumi.com/docs/integrations/version-control/entire, "Checks".
 -->

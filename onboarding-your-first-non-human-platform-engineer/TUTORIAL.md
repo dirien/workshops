@@ -152,7 +152,7 @@ entire repo protection add /et/$ENTIRE_PROJECT/acme-commerce-infra main --server
 ## The day before
 
 1. **Turn on the gates.** In Entire, open the repository, then **Settings > Gates**:
-   - **Human Review**: on, 1 approval, the author's approval does not count, new pushes reset approvals.
+   - **Approvals** (the Entire docs call it Human Review): **Enabled** on, **Minimum approvals** 1, **Count author approvals** off, **Reset approvals on push** on.
    - **Pulumi**: on, with no required checks listed.
    - **Findings**: off.
    - Limit who may bypass a gate to yourself. You can't approve a trail you opened yourself, so for resets you merge with `entire trail merge <number> --force`.
@@ -218,7 +218,7 @@ After the session, close the live ACME-1 trail and the red trail.
 
 - **Does Linear start the agent?** No. A person gives it the ticket in Pulumi Cloud.
 - **Can the agent reach the deploy credentials?** Not directly: its role can't open them. But trail previews run the code on a branch with those credentials, and the agent can push a branch. For real production, give trail previews read-only credentials and run review stacks in a separate AWS account.
-- **Can it merge its own trail?** Its access to the repository would allow it. The Human Review gate stops it.
+- **Can it merge its own trail?** Its access to the repository would allow it. The Approvals gate stops it.
 - **Why doesn't it write memories itself?** One wrong lesson would steer every later task. So a lesson gets the same review as code.
 - **Does it work with GitHub?** Entire can [mirror a GitHub repository](https://docs.entire.com/guides/repositories/github-app-access). We did not test this setup with one.
 - **Which other ways to deploy are there?** Tag deploys and Pulumi Delivery, see the [integration docs](https://www.pulumi.com/docs/integrations/version-control/entire/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops).
@@ -228,7 +228,7 @@ After the session, close the live ACME-1 trail and the red trail.
 What earlier runs leave behind changes what the agent does: it reads old comments, lessons and branches.
 
 1. **Linear:** delete the agent's comments on ACME-1 and ACME-2, and set both to **Todo**.
-2. **The lesson file:** remove it through a trail. With the Human Review gate on, merge your own trail with `--force`.
+2. **The lesson file:** remove it through a trail. With the Approvals gate on, merge your own trail with `--force`.
 
    ```bash
    cd $DEMO && git checkout main && git pull
