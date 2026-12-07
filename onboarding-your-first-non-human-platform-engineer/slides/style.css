@@ -283,10 +283,19 @@ html {
 .watch { display: flex; flex-direction: column; }
 .watch__row { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.4rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--p-border); font-size: 1.7rem; }
 .watch__row code { font-size: 1.45rem; justify-self: start; }
-.watch__n { width: 2.8rem; height: 2.8rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--p-primary); color: #fff; font-weight: 700; font-size: 1.3rem; }
+.watch__n { width: 2.8rem; height: 2.8rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--p-primary); color: var(--p-bg); font-weight: 700; font-size: 1.3rem; }
 .watch__res { font-family: var(--slidev-font-mono); font-size: 1.4rem; font-weight: 700; color: var(--p-fg-muted); white-space: nowrap; }
 .watch__res--ok { color: #1a7f52; }
 .watch__res--bad { color: #b42318; }
 
 /* global-top.vue shows the page number, so that it is right in the PDF too. */
 .pulumi-footer-page { visibility: hidden; }
+
+/* Dark mode: the primary is a light violet there, so text on it uses --p-bg. */
+.dark { --p-fg-muted: var(--p-gray-600); }
+.dark .watch__res--ok { color: #6fdca8; }
+.dark .watch__res--bad { color: #ff9b91; }
+.dark-only, .dark .light-only { display: none; }
+.dark .dark-only { display: block; }
+/* The code theme's text is violet too, so it needs a darker background than the cards. */
+.dark .slidev-layout pre.shiki { background: #17131f !important; }

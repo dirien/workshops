@@ -161,7 +161,7 @@ defaults:
 .loop__mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; font-weight: 700; color: var(--p-fg-muted); pointer-events: none; }
 .say__big { font-size: 3.4rem !important; line-height: 1.2 !important; font-weight: 700; margin: 0 0 1.4rem !important; }
 .say__who { display: flex; align-items: center; gap: 1.8rem; margin-top: 2.4rem; }
-.say__avatar { position: relative; z-index: 1; box-sizing: content-box; border: 5px solid var(--p-bg); flex-shrink: 0; width: 8rem; height: 8rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--p-primary); color: #fff; font-size: 5rem; }
+.say__avatar { position: relative; z-index: 1; box-sizing: content-box; border: 5px solid var(--p-bg); flex-shrink: 0; width: 8rem; height: 8rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--p-primary); color: var(--p-bg); font-size: 5rem; }
 .say__avatar--tool { z-index: 0; margin-left: -3.5rem; background: color-mix(in srgb, var(--p-primary) 18%, var(--p-bg)); color: var(--p-primary); }
 .say__sub { font-size: 2.2rem !important; line-height: 1.35 !important; color: var(--p-fg-muted) !important; margin: 0 !important; }
 </style>
@@ -335,7 +335,8 @@ routeAlias: stage-intro
 
 # The repo it joins: acme-commerce on AWS
 
-<img src="/img/architecture.svg" class="w-full" alt="Customers reach API Gateway, the only way in. It forwards to an internal load balancer, which routes /orders and /products to two Go services on ECS Fargate, orders and inventory. Orders calls inventory. The images come from ECR. The DynamoDB table acme-orders-ledger is highlighted. All of it is the Pulumi stack dev, our production today." />
+<img src="/img/architecture.svg" class="w-full light-only" alt="Customers reach API Gateway, the only way in. It forwards to an internal load balancer, which routes /orders and /products to two Go services on ECS Fargate, orders and inventory. Orders calls inventory. The images come from ECR. The DynamoDB table acme-orders-ledger is highlighted. All of it is the Pulumi stack dev, our production today." />
+<img src="/img/architecture-dark.svg" class="w-full dark-only" alt="Customers reach API Gateway, the only way in. It forwards to an internal load balancer, which routes /orders and /products to two Go services on ECS Fargate, orders and inventory. Orders calls inventory. The images come from ECR. The DynamoDB table acme-orders-ledger is highlighted. All of it is the Pulumi stack dev, our production today." />
 
 <!--
 - This is the repo the agent joins. acme-commerce: two Go services on ECS Fargate. API Gateway is the only public endpoint; behind it, an internal ALB routes by path.
@@ -1052,7 +1053,7 @@ routeAlias: stage-wrap
 .check__row div { display: flex; flex-direction: column; gap: 0.1rem; }
 .check__row strong { font-size: 1.3rem; }
 .check__row span:not(.check__n) { font-size: 1rem; color: var(--p-fg-muted); }
-.check__n { flex-shrink: 0; width: 2.3rem; height: 2.3rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--p-primary); color: #fff; font-weight: 700; font-size: 1.1rem; }
+.check__n { flex-shrink: 0; width: 2.3rem; height: 2.3rem; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--p-primary); color: var(--p-bg); font-weight: 700; font-size: 1.1rem; }
 </style>
 
 <div class="outcome">What you'll learn · 5</div>
