@@ -257,7 +257,6 @@ routeAlias: stage-map
 </div>
 
 <div class="base">
-  <span><ph-user-plus /><strong>Hire</strong> gives the agent its badges</span>
   <span><ph-shield-check /><strong>Guardrail</strong> stops a bad ticket</span>
 </div>
 
@@ -275,7 +274,7 @@ routeAlias: stage-map
 .br { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 1.05rem; font-weight: 700; border: 2.5px solid; }
 .br--top { grid-row: 1; color: var(--p-primary); border-bottom: 0; border-radius: 10px 10px 0 0; padding: 0.3rem 0 0.2rem; }
 .br--bottom { grid-row: 3; color: var(--p-fg); border-top: 0; border-radius: 0 0 10px 10px; padding: 0.2rem 0 0.3rem; }
-.base { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 0.9rem; }
+.base { margin-top: 0.9rem; }
 .base span { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.4rem; font-size: 1rem; border-radius: 10px; background: var(--p-bg-elevated); }
 .base svg { font-size: 1.4rem; color: var(--p-primary); }
 </style>
@@ -284,7 +283,7 @@ routeAlias: stage-map
 - The agenda is one ticket. We follow it through the agentic SDLC until the change runs in AWS.
 - It is the circle from a moment ago, with two changes. Design moves into the ticket and its "done when". Review becomes its own step, because agents write more than people can read.
 - Top brackets: agents build, test, do the first review and propose lessons. Bottom brackets: a person asks for the change, and a person decides what ships and what gets remembered. Review sits in both.
-- Under it all: first we hire the agent, with badges that can look but not touch.
+- Before the ticket, we hire the agent, with badges that can look but not touch.
 - Sources: OpenAI, "Building an AI-Native Engineering Team" (agents work in every phase, people own what reaches production), and Microsoft, "An AI led SDLC" (the deploy step has no agent, only automation). The phase names differ from vendor to vendor.
 - Then a second ticket, one that should never ship. We look at what stops it.
 - We end with a five-step checklist for your own team, then Q&A. The strip in the corner always shows the stage.
