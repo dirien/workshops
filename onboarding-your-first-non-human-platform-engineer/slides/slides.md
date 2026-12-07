@@ -297,7 +297,7 @@ routeAlias: stage-intro
 
 # Your next platform engineer is a <code>pulumi up</code> away
 
-<p class="lead">No laptop, no desk, no welcome lunch. It still needs what every new hire needs:</p>
+<p class="lead">Five things to set up before it touches your infrastructure</p>
 
 <div class="map">
   <div class="map__head"><span>The new hire needs</span><span>What it gets</span><span></span></div>
