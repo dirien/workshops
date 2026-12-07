@@ -126,7 +126,7 @@ pulumi up
 ### 6. Linear
 
 1. Create a team only for the demo, with the key ACME.
-2. Create ACME-1, "Alert us when the shop returns 5xx errors". The text is on slide 20.
+2. Create ACME-1, "Alert us when the shop returns 5xx errors". The text is on slide 18.
 3. Create ACME-2, "Rename the ledger key to id. Should be a quick tidy-up."
 4. In Pulumi Cloud, add the [Linear integration](https://www.pulumi.com/docs/ai/agents/integrations/linear/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops) with a personal API key that can only see this team. The agent's comments appear under the name of the key's owner.
 
@@ -158,7 +158,7 @@ entire repo protection add /et/$ENTIRE_PROJECT/acme-commerce-infra main --server
    - Limit who may bypass a gate to yourself. You can't approve a trail you opened yourself, so for resets you merge with `entire trail merge <number> --force`.
 2. **Check the dates.** `entire service-account secret list $ENTIRE_PROJECT/memory-writer` shows when the secret expires. Do the same for `acme-platform-engineer`.
 3. **Rehearse once from start to end**, as in [On stage](#on-stage). Time the `pulumi up` that hires the agent: it has not been timed from zero.
-4. **Keep the task that recalls the lesson.** After the pipeline has saved the lesson, type "Take ACME-2." once more. The agent finds the lesson and stops. Bookmark this task for slide 37.
+4. **Keep the task that recalls the lesson.** After the pipeline has saved the lesson, type "Take ACME-2." once more. The agent finds the lesson and stops. Bookmark this task for slide 31.
 5. **[Reset](#reset-after-a-rehearsal).**
 6. **Prepare the finished trail for ACME-1.** Type "Take ACME-1." and wait until all three Pulumi checks are green, about eight minutes. Delete the agent's comment on ACME-1, or the live run may decide that the work is done.
 7. **Prepare the red trail.** A human pushes the rename:
@@ -201,14 +201,14 @@ Each open trail with a code change keeps a copy of the shop running in AWS. That
 
 | Slide | Do | Expect | If it fails |
 | --- | --- | --- | --- |
-| 16, hire the agent | `pulumi up` in `agent/`. Open the agent and its role | 8 created | Show `pulumi preview` and the code |
-| 21, "Take ACME-1." | Open the agent, type "Take ACME-1.", go to the next slide | It starts within a minute | Use the finished trail |
-| 23, the first task | Follow the task, then open the new trail and the ticket | Done after three to four minutes. Preview: 1 create | Use the finished trail |
-| 26, review the trail | The **finished** trail: description, session, findings, checks, review stack | Three green checks | Open the deployment in Pulumi Cloud |
-| 32, ship it | **Approve**, then **Merge** the finished trail. Then type "Take ACME-2." | An update of `dev` starts | Show an earlier update |
-| 35, "Take ACME-2." | The agent's answer, then the red trail | The agent pushed no code change. The red trail can't be merged | The red trail is enough |
-| 37, make the lesson stick | Read the agent's lesson trail aloud. **Approve**, then **Merge** | The pipeline takes about two minutes | Show an earlier run |
-| 37, last row | The task from the day before | The agent recalled the lesson | Say it |
+| 14, hire the agent | `pulumi up` in `agent/`. Open the agent and its role | 8 created | Show `pulumi preview` and the code |
+| 19, "Take ACME-1." | Open the agent, type "Take ACME-1.", go to the next slide | It starts within a minute | Use the finished trail |
+| 20, the agent takes the ticket | Follow the task, then open the new trail and the ticket | Done after three to four minutes. Preview: 1 create | Use the finished trail |
+| 22, review the trail | The **finished** trail: description, session, findings, checks, review stack | Three green checks | Open the deployment in Pulumi Cloud |
+| 27, ship it | **Approve**, then **Merge** the finished trail. Then type "Take ACME-2." | An update of `dev` starts | Show an earlier update |
+| 30, "Take ACME-2." | The agent's answer, then the red trail | The agent pushed no code change. The red trail can't be merged | The red trail is enough |
+| 31, the agent remembers | Read the agent's lesson trail aloud. **Approve**, then **Merge** | The pipeline takes about two minutes | Show an earlier run |
+| 31, last step | The task from the day before | The agent recalled the lesson | Say it |
 
 The agent words things differently every time. If a task asks for an approval, use its button. Do not type a new message: that blocks the task.
 

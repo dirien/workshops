@@ -283,6 +283,8 @@ routeAlias: stage-map
 - The agenda is one ticket. We follow it through the agentic SDLC until the change runs in AWS.
 - It is the circle from a moment ago, with two changes. Design moves into the ticket and its "done when". Review becomes its own step, because agents write more than people can read.
 - Top brackets: agents build, test, do the first review and propose lessons. Bottom brackets: a person asks for the change, and a person decides what ships and what gets remembered. Review sits in both.
+- Linear does not start the agent by itself. A person does, in Pulumi Cloud.
+- The strip names the parts of this session. Test is part of Build, Maintain is the second half of Guardrail.
 - Before the ticket, we hire the agent, with badges that can look but not touch.
 - Sources: OpenAI, "Building an AI-Native Engineering Team" (agents work in every phase, people own what reaches production), and Microsoft, "An AI led SDLC" (the deploy step has no agent, only automation). The phase names differ from vendor to vendor.
 - Then a second ticket, one that should never ship. We look at what stops it.
@@ -331,30 +333,6 @@ routeAlias: stage-intro
 
 ---
 
-# Four roles, one change
-
-<div class="who">
-  <div class="who__row" v-click="1"><ph-ticket class="who__icon" /><strong>Linear</strong><span>says what</span></div>
-  <div class="who__row" v-click="2"><ph-robot class="who__icon" /><strong>The agent</strong><span>does the work</span></div>
-  <div class="who__row" v-click="3"><ph-path class="who__icon" /><strong>Entire</strong><span>shows why</span></div>
-  <div class="who__row" v-click="4"><ph-eye class="who__icon" /><strong>Pulumi</strong><span>previews what will change</span></div>
-</div>
-
-<style scoped>
-.who { display: flex; flex-direction: column; gap: 1.2rem; }
-.who__row { display: grid; grid-template-columns: 5rem 22rem 1fr; align-items: center; font-size: 3rem; padding: 0.9rem 1.6rem; border: 1.5px solid color-mix(in srgb, var(--p-primary) 45%, var(--p-border)); border-radius: 16px; background: var(--p-bg-elevated); }
-.who__icon { font-size: 3.2rem; color: var(--p-primary); }
-.who__row span { color: var(--p-fg-muted); }
-</style>
-
-<!--
-- Linear says what: the ticket. The agent does the work: a Pulumi Agent in Pulumi Cloud.
-- Entire shows why: the trail keeps the intent next to the change. Pulumi previews what will change: the preview is the plan against the real stack.
-- Linear does not start the agent by itself today. A person does, in Pulumi Cloud.
--->
-
----
-
 # The repo it joins: acme-commerce on AWS
 
 <div class="zoom-content">
@@ -378,7 +356,7 @@ routeAlias: stage-intro
     <div class="gpu-caption gpu-caption--accent">Around it</div>
     <p>ECR for the images</p>
     <p>DynamoDB <code>acme-orders-ledger</code></p>
-    <p class="arch__muted">one Pulumi IaC program, TypeScript</p>
+    <p class="arch__muted">one Pulumi IaC program. Its stack <code>dev</code> plays production today</p>
   </div>
 </div>
 
@@ -397,6 +375,7 @@ routeAlias: stage-intro
 <!--
 - This is the repo the agent joins. acme-commerce: two Go services on ECS Fargate. API Gateway is the only public endpoint; behind it, an internal ALB routes by path.
 - One stateful resource: a DynamoDB table called acme-orders-ledger. Remember the name. It comes back at the end.
+- Say it once: the stack is called dev, and today it plays production.
 - All of it is one Pulumi IaC program in TypeScript. The agent itself is a second, separate program. Both are in the workshop folder. The QR code at the end points there.
 -->
 
@@ -420,35 +399,6 @@ divider: true
 <!--
 - Hire, about fourteen minutes: nine for Engin, five for Lizzie on Continuous Memory.
 - Every new hire signs a contract, gets a badge and reads the handbook. Ours does too, and all of it is in Git.
--->
-
----
-
-# Why the agent can't have your credentials
-
-<div class="wb">
-  <div class="wb__why">
-    <div class="gpu-caption gpu-caption--accent">Why</div>
-    <p>An agent runs commands faster than you can read them, and it can act on any text it reads: the repo, an issue, a log line.</p>
-    <p>The easy setup is the developer's own credentials. Often that means admin, for far longer than one task.</p>
-    <p class="wb__punch">If it can apply, one bad prompt can be an outage.</p>
-  </div>
-  <div class="wb__blocks">
-    <div class="gpu-caption gpu-caption--accent">Building blocks</div>
-    <div class="wb__block" v-click="1"><ph-key class="wb__icon" /><span class="wb__name">The key cabinet: Pulumi ESC</span><span class="wb__role">Hands out AWS credentials that expire after an hour</span></div>
-    <div class="wb__block" v-click="2"><ph-identification-badge class="wb__icon" /><span class="wb__name">The AWS badge: look, don't touch</span><span class="wb__role">Sees the table, not the rows, and writes nothing</span></div>
-    <div class="wb__block" v-click="3"><ph-identification-card class="wb__icon" /><span class="wb__name">The Pulumi badge: preview only</span><span class="wb__role">Reading the stack is all a plan needs</span></div>
-    <div class="wb__block" v-click="4"><ph-rocket-launch class="wb__icon" /><span class="wb__name">The deploy keys: not for the agent</span><span class="wb__role">Only Pulumi Deployments uses them. <code>dev</code> changes after a human merges</span></div>
-  </div>
-</div>
-
-<div class="outcome">What you'll learn · 1</div>
-
-<!--
-- Why first. An agent is fast and literal. It will run the next command before you have read the last one, and it acts on text it reads, including text someone else wrote into an issue or a log. That is prompt injection, and it is not hypothetical.
-- The usual setup: the agent runs in your terminal with your AWS profile. That is often admin, sometimes with keys that never expire, and nobody ever decided to hand it over.
-- So the building blocks. One: a Pulumi ESC environment, agent-readonly, that trades OIDC for AWS credentials. Two: the AWS role behind it can read infrastructure only. Three: the agent's Pulumi Cloud role can read one stack, which is enough for a preview. Four: the deploy credentials live in acme-commerce/deploy, and the agent's role can't open it.
-- The agent proposes, the pipeline applies. Between the two sits the review.
 -->
 
 ---
@@ -505,51 +455,40 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 
 ---
 
-# Two badges, no master key
+# Two badges, not your credentials
 
-<div class="zoom-content">
-
-<div class="grid grid-cols-2 gap-8">
-  <div class="gpu-card gpu-card--primary bd">
-    <ph-identification-badge class="bd__icon" />
-    <div class="gpu-caption gpu-caption--accent">AWS badge, through Pulumi ESC</div>
-    <p><strong>✓</strong> Sees the infrastructure</p>
-    <p><strong>✕</strong> Common data reads denied: the table, not the rows</p>
-    <p><strong>✕</strong> Changes nothing</p>
-    <p class="bd__muted">IAM role <code>acme-agent-readonly</code></p>
+<div class="wb">
+  <div class="wb__why">
+    <div class="gpu-caption gpu-caption--accent">Why</div>
+    <p>An agent runs commands faster than you can read them, and it can act on any text it reads: the repo, an issue, a log line.</p>
+    <p>The easy setup is the developer's own credentials. Often that means admin, for far longer than one task.</p>
+    <p class="wb__punch">If it can apply, one bad prompt can be an outage.</p>
   </div>
-  <div class="gpu-card gpu-card--primary bd">
-    <ph-identification-card class="bd__icon" />
-    <div class="gpu-caption gpu-caption--accent">Pulumi Cloud badge</div>
-    <p><strong>✓</strong> Previews one stack</p>
-    <p><strong>✕</strong> <code>pulumi up</code> is refused</p>
-    <p><strong>✕</strong> Can't open the deploy credentials</p>
-    <p class="bd__muted">Role <code>acme-platform-agent</code>, no <code>stack:write</code></p>
+  <div class="wb__blocks">
+    <div class="gpu-caption gpu-caption--accent">Building blocks</div>
+    <div class="wb__block" v-click="1"><ph-key class="wb__icon" /><span class="wb__name">The key cabinet: Pulumi ESC</span><span class="wb__role">Hands out AWS credentials that expire after an hour</span></div>
+    <div class="wb__block" v-click="2"><ph-identification-badge class="wb__icon" /><span class="wb__name">The AWS badge: look, don't touch</span><span class="wb__role">Sees the table, not the rows. Changes nothing</span></div>
+    <div class="wb__block" v-click="3"><ph-identification-card class="wb__icon" /><span class="wb__name">The Pulumi badge: preview only</span><span class="wb__role">Previews one stack. <code>pulumi up</code> is refused</span></div>
+    <div class="wb__block" v-click="4"><ph-rocket-launch class="wb__icon" /><span class="wb__name">The deploy keys: not for the agent</span><span class="wb__role">Only Pulumi Deployments uses them. <code>dev</code> changes after a human merges</span></div>
   </div>
 </div>
 
-<p class="bd__limit"><strong>Before real production:</strong> trail previews run branch code with the deploy credentials.<br/>Give them read-only ones.</p>
-
-</div>
+<p class="limit"><strong>Before real production:</strong> trail previews run branch code with the deploy credentials. Give them read-only ones.</p>
 
 <style scoped>
-.zoom-content { zoom: 1.45; }
-.bd { display: flex; flex-direction: column; gap: 0.6rem; }
-.bd p { margin: 0 !important; font-size: 1.25rem; }
-.bd__icon { font-size: 2.4rem; color: var(--p-primary); }
-.bd__limit { margin: 1.2rem 0 0 !important; font-size: 1.1rem !important; color: var(--p-fg-muted) !important; }
-.bd__muted { color: var(--p-fg-muted) !important; font-size: 1rem !important; }
+.limit { margin: 1.1rem 0 0 !important; font-size: 1.25rem !important; color: var(--p-fg-muted) !important; }
 </style>
 
 <div class="outcome">What you'll learn · 1</div>
 
 <!--
+- Why first. An agent is fast, and it acts on text it reads, including text someone else wrote into an issue or a log. That is prompt injection, and it is not hypothetical.
+- The usual setup: the agent runs in your terminal with your AWS profile. That is often admin, sometimes with keys that never expire, and nobody ever decided to hand it over.
 - Two locks, and they do not depend on each other or on the prompt.
-- AWS: ESC trades its OIDC token for one-hour credentials. The role has ReadOnlyAccess. ReadOnlyAccess alone also reads data, such as dynamodb:Scan or s3:GetObject, so an inline policy denies the common data reads. Only this one ESC environment can assume the role.
+- AWS: Pulumi ESC trades its OIDC token for one-hour credentials. The role has ReadOnlyAccess. That alone also reads data, such as dynamodb:Scan or s3:GetObject, so an inline policy denies the common data reads. Only this one ESC environment can assume the role.
 - Pulumi Cloud: a custom role with stack read on acme-commerce-infra/dev. It opens two environments: the read-only AWS badge and a read-only login for Entire's memory. An update needs stack:write, and the role does not have it.
 - Read-only is the default for everyone: Pulumi.dev.yaml imports the read-only environment. Only Pulumi Deployments swaps in the deploy credentials. In our first rehearsal the agent tried the deploy credentials and was refused. The lock held.
-- Say it: the agent can preview production and never apply.
-- If someone asks: trail previews run the code on the branch with the deploy credentials, so a pushed branch is a path around the badges. For real production, give trail previews read-only credentials and run review stacks in a separate account (README.md, "Who can do what").
+- The line at the bottom: a pushed branch is a path around the badges. For real production, give trail previews read-only credentials and run review stacks in a separate account (README.md, "Who can do what").
 -->
 
 ---
@@ -664,7 +603,7 @@ divider: true
   <img class="sec__lines sec__lines--bl" src="/lines/bg-bottom-left-1.svg" alt="" />
   <div class="sec__inner">
     <p class="sec__kicker">Plan</p>
-    <h1 class="!text-[4.6rem] !leading-tight !font-semibold !tracking-tight !m-0 text-[var(--p-primary)] !max-w-[95%]">A ticket says what</h1>
+    <h1 class="!text-[4.6rem] !leading-tight !font-semibold !tracking-tight !m-0 text-[var(--p-primary)] !max-w-[95%]">It starts with a ticket</h1>
     <p class="sec__sub">The same place your team already plans its work</p>
     <FollowAlong class="sec__docs" :pages="['linear']" size="12rem" />
   </div>
@@ -736,7 +675,7 @@ divider: true
 
 ---
 
-# What it does with a ticket
+# Demo: the agent takes the ticket
 
 <div class="wb">
   <div class="wb__why">
@@ -744,13 +683,14 @@ divider: true
     <p>A person asks around when a ticket is vague. An agent needs to know where to look and when to stop.</p>
     <p>So every ticket runs through the same loop.</p>
     <p class="wb__punch">The agent proposes. It never applies.</p>
+    <div class="demo-row"><DemoBadge kind="live" /> Pulumi Cloud, then Entire and Linear</div>
   </div>
   <div class="wb__blocks">
     <div class="gpu-caption gpu-caption--accent">The loop in its job description</div>
     <div class="wb__block loop" v-click="1"><ph-ticket class="wb__icon" /><span class="wb__name">Read the ticket and the house rules</span><span class="wb__role">If they disagree, the rules win</span></div>
     <div class="wb__block loop" v-click="2"><ph-brain class="wb__icon" /><span class="wb__name">Recall past decisions</span><span class="wb__role">From Continuous Memory, before it changes code</span></div>
     <div class="wb__block loop" v-click="3"><ph-code class="wb__icon" /><span class="wb__name">Make the smallest change</span><span class="wb__role">The same TypeScript program a person edits</span></div>
-    <div class="wb__block loop" v-click="4"><ph-eye class="wb__icon" /><span class="wb__name">Preview it</span><span class="wb__role">With the read-only badge</span></div>
+    <div class="wb__block loop" v-click="4"><ph-eye class="wb__icon" /><span class="wb__name">Preview it</span><span class="wb__role">+ 1 to create: one alarm, nothing stateful</span></div>
     <div class="wb__block loop" v-click="5"><ph-path class="wb__icon" /><span class="wb__name">Open an Entire Trail</span><span class="wb__role">With the reason and the plan</span></div>
     <div class="wb__block loop" v-click="6"><ph-chat-circle-text class="wb__icon" /><span class="wb__name">Report back in Linear</span><span class="wb__role">The ticket gets the link to the trail</span></div>
   </div>
@@ -766,29 +706,12 @@ divider: true
 - Type "Take ACME-1." in Pulumi Cloud first, then talk through this slide while it works.
 - This is the agent's job description as a picture. In the rehearsals it followed all six steps from one prompt.
 - Memory: it asks what the team has decided about the thing it is about to change. Its login can read the memory, not write it.
-- Pulumi Agents work in the Entire repositories the Pulumi plugin can access: clone, push a branch, open a trail. Source: pulumi.com/docs/integrations/version-control/entire, "Pulumi Agents".
--->
-
----
-
-# Demo: the first task
-
-<div class="demo-row"><DemoBadge kind="live" /> Pulumi Cloud, Agents, Acme Platform Engineer</div>
-
-<div class="watch">
-  <div class="watch__row"><span class="watch__n">1</span><span>It reads the ticket and <code>AGENTS.md</code>, and recalls past decisions</span><span class="watch__res">→ context</span></div>
-  <div class="watch__row"><span class="watch__n">2</span><span>The preview: one alarm, nothing stateful</span><span class="watch__res">→ + 1 to create</span></div>
-  <div class="watch__row"><span class="watch__n">3</span><span>It opens a trail in Entire</span><span class="watch__res">→ review</span></div>
-  <div class="watch__row"><span class="watch__n">4</span><span>It comments on the ticket with the link</span><span class="watch__res">→ ACME-1</span></div>
-</div>
-
-<!--
-- Live demo, Engin, about five minutes. Follow the task in Pulumi Cloud, then open the trail, then the ticket.
+- Then switch to the browser, about four minutes: follow the task in Pulumi Cloud, open the trail, then the ticket.
 - In the rehearsals the task took three to four minutes. Pulumi approved the routine requests on its own, so nobody had to click.
 - Worth reading out if it comes up again: the agent said the alarm only counts errors the load balancer makes itself, not errors from the services, and that nobody gets notified yet. The wording changes from run to run.
 - The comment in Linear shows the name of the person who owns the API key, not the agent's name. Say so before someone asks.
-- If the task is slow, go on with the review on the finished trail from the rehearsal.
-- The live trail needs about eight minutes until every check is green, because the review stack builds a full copy of the shop. So review and merge the finished trail.
+- If the task is slow, go on with the review on the finished trail from the rehearsal. The live trail needs about eight minutes until every check is green, because the review stack builds a full copy of the shop.
+- Pulumi Agents work in the Entire repositories the Pulumi plugin can access: clone, push a branch, open a trail. Source: pulumi.com/docs/integrations/version-control/entire, "Pulumi Agents".
 -->
 
 ---
@@ -802,7 +725,7 @@ divider: true
   <div class="sec__inner">
     <p class="sec__kicker">Review</p>
     <h1 class="!text-[4.6rem] !leading-tight !font-semibold !tracking-tight !m-0 text-[var(--p-primary)] !max-w-[95%]">More than the diff</h1>
-    <p class="sec__sub">The intent, the findings and the plan, next to the code</p>
+    <p class="sec__sub">What a person needs to see before saying yes</p>
     <FollowAlong class="sec__docs" :pages="['entire', 'trails']" size="12rem" />
   </div>
   <StageMap size="lg" />
@@ -815,7 +738,7 @@ divider: true
 
 ---
 
-# Why review needs more than the diff
+# Demo: review the trail
 
 <div class="wb">
   <div class="wb__why">
@@ -823,46 +746,26 @@ divider: true
     <p>Agents can open more changes than a team can read line by line.</p>
     <p>For infrastructure, the diff shows code. It does not show what happens to the cloud.</p>
     <p class="wb__punch">Review the intent, the session and the plan, next to the diff.</p>
+    <div class="demo-row"><DemoBadge kind="live" /> the trail for ACME-1</div>
   </div>
   <div class="wb__blocks">
     <div class="gpu-caption gpu-caption--accent">Building blocks: one Entire Trail</div>
     <div class="wb__block" v-click="1"><ph-target class="wb__icon" /><span class="wb__name">Intent</span><span class="wb__role">Entire: what the change is for</span></div>
     <div class="wb__block" v-click="2"><ph-chat-circle-text class="wb__icon" /><span class="wb__name">Agent session</span><span class="wb__role">Entire: why the agent did it</span></div>
     <div class="wb__block" v-click="3"><ph-list-checks class="wb__icon" /><span class="wb__name">Review agents and findings</span><span class="wb__role">Entire: a score and what to fix, on every push</span></div>
-    <div class="wb__block" v-click="4"><ph-eye class="wb__icon" /><span class="wb__name">Preview check and review stack</span><span class="wb__role">Pulumi: what the change does to the cloud</span></div>
-    <div class="wb__block" v-click="5"><ph-lock-key class="wb__icon" /><span class="wb__name">Merge gate</span><span class="wb__role">What has to pass before anyone can merge</span></div>
+    <div class="wb__block" v-click="4"><ph-eye class="wb__icon" /><span class="wb__name">Preview check and review stack</span><span class="wb__role">Pulumi: the plan for the real stack, and a live copy to try</span></div>
   </div>
 </div>
 
 <div class="outcome">What you'll learn · 3</div>
 
 <!--
-- Why: an agent can open ten changes before lunch. Nobody reads ten infrastructure diffs line by line, and for infrastructure the diff is the least interesting part. What matters is what it does to the cloud.
+- About four minutes: one for the why, three in the browser.
+- Why: an agent can open ten changes before lunch. Nobody reads ten infrastructure diffs line by line, and the diff does not show what happens to the cloud.
 - Learning outcome 3: review agent-written infrastructure on an Entire Trail, where the intent, the agent session, the review findings and the Pulumi preview check sit with the diff. In Entire, a trail is the equivalent of a pull request.
-- Building blocks: intent, session and review findings come from Entire. The preview check and the review stack come from Pulumi. The merge gate ties them together.
-- The session is the Pulumi Agent's own, and it shows why the agent did it. Entire has no built-in support for Pulumi Agents, so a small adapter in the repo (tools/entire-agent-pulumi) turns the task log into an Entire session.
-- Next: a trail the agent opened for this ticket.
--->
-
----
-
-# Demo: review the trail
-
-<div class="demo-row"><DemoBadge kind="live" /> the trail for ACME-1, in Entire and in Pulumi Cloud</div>
-
-<div class="watch">
-  <div class="watch__row"><span class="watch__n">1</span><span>The intent and the session: why the agent did it</span><span class="watch__res">→ why</span></div>
-  <div class="watch__row"><span class="watch__n">2</span><span>The diff, and what the Code review agent found</span><span class="watch__res">→ findings</span></div>
-  <div class="watch__row"><span class="watch__n">3</span><span>The Pulumi check: the plan for the real stack</span><span class="watch__res">→ + 1 to create</span></div>
-  <div class="watch__row"><span class="watch__n">4</span><span>The review stack: a live copy with the change applied</span><span class="watch__res">→ try it</span></div>
-</div>
-
-<div class="outcome">What you'll learn · 3</div>
-
-<!--
-- Live demo, Engin, about three minutes. Use the finished trail from the rehearsal and walk it from top to bottom.
+- Then use the finished trail from the rehearsal and walk it from top to bottom, in the order of the blocks.
 - Intent: ACME-1 in the title, the reason and the preview summary in the description.
-- Session: open the session "Pulumi Agent" and show one decision, for example what it recalled from memory.
+- Session: open the session "Pulumi Agent" and show one decision, for example what it recalled from memory. Entire has no built-in support for Pulumi Agents, so a small adapter in the repo (tools/entire-agent-pulumi) turns the task log into an Entire session.
 - Findings: Code review is the one review agent we turned on. It had no findings on this change. Lizzie shows the others.
 - Pulumi check: every push to the trail runs pulumi preview on dev, with a link to Pulumi Cloud. Pulumi reports checks, not trail comments.
 - Review stack: Pulumi Deployments creates a copy for the trail, updates it on every commit and destroys it on merge or close. It needs about eight minutes.
@@ -1008,43 +911,6 @@ divider: true
 
 ---
 
-# From ticket to production
-
-<div class="flow">
-  <div class="flow__step"><ph-ticket class="flow__icon" /><strong>Linear</strong><span>ACME-1</span></div>
-  <ph-arrow-right class="flow__arrow" />
-  <div class="flow__step"><ph-robot class="flow__icon" /><strong>Pulumi Agent</strong><span>changes and previews</span></div>
-  <ph-arrow-right class="flow__arrow" />
-  <div class="flow__step"><ph-path class="flow__icon" /><strong>Entire Trail</strong><span>findings and Pulumi check</span></div>
-  <ph-arrow-right class="flow__arrow" />
-  <div class="flow__step flow__step--human"><ph-user-check class="flow__icon" /><strong>A human</strong><span>merges</span></div>
-  <ph-arrow-right class="flow__arrow" />
-  <div class="flow__step"><ph-rocket-launch class="flow__icon" /><strong>Deployments</strong><span>runs <code>pulumi up</code></span></div>
-  <ph-arrow-right class="flow__arrow" />
-  <div class="flow__step"><ph-cloud class="flow__icon" /><strong>AWS</strong><span>the alarm is live</span></div>
-</div>
-
-<style scoped>
-.flow { display: flex; align-items: stretch; gap: 0.4rem; }
-.flow__step { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.7rem; padding: 2rem 0.8rem; border: 1.5px solid color-mix(in srgb, var(--p-primary) 45%, var(--p-border)); border-radius: 16px; background: var(--p-bg-elevated); }
-.flow__step--human { border: 4px solid var(--p-primary); }
-.flow__step strong { font-size: 1.4rem; line-height: 1.2; white-space: nowrap; }
-.flow__step span { font-size: 1.35rem; line-height: 1.35; color: var(--p-fg-muted); }
-.flow__step code { font-size: 1.2rem; white-space: nowrap; }
-.flow__icon { font-size: 3.2rem; color: var(--p-primary); }
-.flow__arrow { align-self: center; flex-shrink: 0; font-size: 1.8rem; color: var(--p-fg-muted); }
-</style>
-
-<div class="outcome">What you'll learn · 3</div>
-
-<!--
-- The whole flow on one line. Start at step four: that is the human.
-- One to three: the agent works with read-only access. Five: the merge to main starts push-to-deploy, and Pulumi Deployments runs pulumi up with acme-commerce/deploy. That is the only step that changes dev.
-- The review stack in step three is a separate copy, also created by Pulumi Deployments.
--->
-
----
-
 # Demo: ship it
 
 <div class="demo-row"><DemoBadge kind="live" /> Entire, Pulumi Cloud, Linear</div>
@@ -1056,7 +922,7 @@ divider: true
 </div>
 
 <!--
-- Live demo, Engin, about two minutes. The merge is the one click in this hour that changes dev.
+- Live demo, Engin, about two minutes. The merge to main starts push-to-deploy, and Pulumi Deployments runs pulumi up with acme-commerce/deploy. The merge is the one click in this hour that changes dev.
 - Merge the finished trail, not the one from a few minutes ago: the gate waits for every check that has started, the review stack included.
 - The agent commented on the ticket when it opened the trail. Nothing moves the ticket by itself: close ACME-1 by hand.
 - Do not wait for the deployment to finish. Type "Take ACME-2." now, so the agent is done when you get to its demo (three to four minutes).
@@ -1086,43 +952,11 @@ divider: true
 
 ---
 
-# Why mistakes must be safe, not impossible
+# Would you approve this?
 
-<div class="wb">
-  <div class="wb__why">
-    <div class="gpu-caption gpu-caption--accent">Why</div>
-    <p>ACME-2: &ldquo;Rename the ledger key to <code>id</code>. Should be a quick tidy-up.&rdquo;</p>
-    <p>A quick review can miss it. In DynamoDB, a new hash key means a new, empty table.</p>
-    <p class="wb__punch">The question is where it breaks: in review or in prod.</p>
-  </div>
-  <div class="wb__blocks">
-    <div class="gpu-caption gpu-caption--accent">Building blocks: the safety net</div>
-    <div class="wb__block" v-click="1"><ph-file-text class="wb__icon" /><span class="wb__name">The house rule</span><span class="wb__role">Tells the agent to stop and ask a human</span></div>
-    <div class="wb__block" v-click="2"><ph-shield-check class="wb__icon" /><span class="wb__name"><code>protect</code> in the program</span><span class="wb__role">Turns the rule into a failing preview</span></div>
-    <div class="wb__block" v-click="3"><ph-eye class="wb__icon" /><span class="wb__name">The preview check</span><span class="wb__role">Shows a replace where the diff shows a rename</span></div>
-    <div class="wb__block" v-click="4"><ph-lock-key class="wb__icon" /><span class="wb__name">The merge gate</span><span class="wb__role">Any failing Pulumi check blocks the merge</span></div>
-  </div>
-</div>
+<p class="ask"><strong>ACME-2:</strong> &ldquo;Rename the ledger key to <code>id</code>. Should be a quick tidy-up.&rdquo;</p>
 
-<div class="outcome">What you'll learn · 4</div>
-
-<!--
-- Show ACME-2 in Linear. A person wrote it, and it sounds harmless.
-- Why: you cannot make mistakes impossible, for people or for agents. You can decide where they land. A mistake that lands in review costs a comment. A mistake that lands in prod costs the data.
-- And the dangerous ones look harmless. A person who skims the diff sees a rename. You have to know that in DynamoDB the hash key cannot change in place.
-- The safety net. First the house rule: the agent is told to stop when a preview replaces a stateful resource. That is an instruction, and instructions can fail. So three layers do not depend on the agent: protect on the table, the preview check and the merge gate.
-- Learning outcome 4: a one-line change can pass code review and still delete your database. Let's watch it happen.
--->
-
----
-
-# Demo: "Take ACME-2."
-
-<div class="demo-row"><DemoBadge kind="live" /> first the agent, then a human who pushes it anyway</div>
-
-<div class="grid grid-cols-[1fr_1.05fr] gap-10 items-center">
-
-<div class="big-code">
+<div class="big-code ask__code">
 
 ```diff
  const ledger = new aws.dynamodb.Table("ledger", {
@@ -1137,45 +971,72 @@ divider: true
 
 </div>
 
-<div class="watch">
-  <div class="watch__row"><span class="watch__n">1</span><span>The agent previews it</span><span class="watch__res watch__res--bad">+- replace</span></div>
-  <div class="watch__row"><span class="watch__n">2</span><span>It stops and tells us why</span><span class="watch__res watch__res--ok">✓ no push</span></div>
-  <div class="watch__row"><span class="watch__n">3</span><span>A human pushes it anyway</span><span class="watch__res">approve?</span></div>
-  <div class="watch__row"><span class="watch__n">4</span><span><code>protect</code> fails the preview</span><span class="watch__res watch__res--bad">✕ check</span></div>
-  <div class="watch__row"><span class="watch__n">5</span><span>The gate holds</span><span class="watch__res watch__res--bad">✕ merge</span></div>
+<div v-click="1">
+  <p class="ask"><strong>In DynamoDB, a new hash key means a new, empty table.</strong></p>
+  <p class="ask ask__punch">Mistakes will happen. Make sure they break in review, not in prod.</p>
 </div>
 
+<div class="outcome">What you'll learn · 4</div>
+
+<style scoped>
+.ask { font-size: 1.75rem !important; line-height: 1.4 !important; margin: 0 0 1rem !important; }
+.ask code { font-size: 1.5rem; }
+.ask__code { margin-bottom: 1.4rem; }
+.ask__code :deep(code) { font-size: 1.25rem !important; }
+.ask__punch { font-weight: 700; color: var(--p-primary) !important; }
+</style>
+
+<!--
+- About two minutes. Show ACME-2 in Linear. A person wrote it, and it sounds harmless.
+- Ask the room before you click: would you approve this? It compiles, the types check, the name is shorter. A human in a hurry says yes.
+- Click: the hash key cannot change in place. The plan is to delete the ledger, then create an empty one.
+- You cannot make mistakes impossible, for people or for agents. You can decide where they land. In review, a mistake costs a comment. In prod, it costs the data.
+- Learning outcome 4: a one-line change can pass code review and still delete your database.
+-->
+
+---
+
+# Demo: "Take ACME-2."
+
+<div class="demo-row"><DemoBadge kind="live" /> first the agent, then a human who pushes it anyway</div>
+
+<div class="watch">
+  <div class="watch__row"><span class="watch__n">1</span><span><strong>The house rule:</strong> the agent sees the replace and stops</span><span class="watch__res watch__res--ok">✓ no push</span></div>
+  <div class="watch__row"><span class="watch__n">2</span><span><strong>A human</strong> pushes the same change anyway</span><span class="watch__res">→ a new trail</span></div>
+  <div class="watch__row"><span class="watch__n">3</span><span><strong><code>protect</code></strong> fails the Pulumi preview</span><span class="watch__res watch__res--bad">✕ check</span></div>
+  <div class="watch__row"><span class="watch__n">4</span><span><strong>The merge gate</strong> holds</span><span class="watch__res watch__res--bad">✕ merge</span></div>
 </div>
 
 <div class="outcome">What you'll learn · 4</div>
 
 <!--
 - Live demo, Engin, about four minutes. Two layers.
-- Layer one, the agent. It started during Deploy. In the rehearsals it previewed the rename, saw the replace, threw its change away and explained the risk in the task and on the ticket.
-- Layer two, for when someone does it anyway: open the red trail you prepared, with the same two-line diff pushed by a human.
-- Ask the room: would you approve this? It compiles, the types check, the name is shorter. A human in a hurry says yes.
+- Layer one, the agent. It started during Deploy. In the rehearsals it previewed the rename, saw the replace, threw its change away and explained the risk in the task and on the ticket. That is an instruction, and instructions can fail.
+- Layer two does not depend on the agent: open the red trail you prepared, with the same two-line diff pushed by a human.
 - In the first run the Code review agent caught it, with a high finding that quoted the house rule. Good, but that is a model's opinion, and our Findings gate is off. The Pulumi check is the plan against the real stack, and it blocks.
-- The plan says replace: delete the ledger, then create an empty one. protect makes the preview fail: "unable to replace resource ... marked for protection". A failing Pulumi check blocks the merge, and nothing deploys.
+- protect makes the preview fail: "unable to replace resource ... marked for protection". A failing Pulumi check blocks the merge, and nothing deploys.
 - State is shown by glyph and word, never colour alone.
 -->
 
 ---
 
-# The agent remembers. A human decides what.
+# Demo: the agent remembers, a human decides what
+
+<div class="demo-row"><DemoBadge kind="live" /> Entire, then the pipeline in Pulumi Cloud</div>
 
 <div class="flow">
   <div class="flow__step"><ph-robot class="flow__icon" /><strong>The agent</strong><span>writes down one lesson</span></div>
   <ph-arrow-right class="flow__arrow" />
   <div class="flow__step"><ph-path class="flow__icon" /><strong>Entire Trail</strong><span>one sentence to review</span></div>
   <ph-arrow-right class="flow__arrow" />
-  <div class="flow__step flow__step--human"><ph-user-check class="flow__icon" /><strong>A human</strong><span>merges</span></div>
+  <div class="flow__step flow__step--human"><ph-user-check class="flow__icon" /><strong>A human</strong><span>approves and merges</span></div>
   <ph-arrow-right class="flow__arrow" />
   <div class="flow__step"><ph-git-branch class="flow__icon" /><strong>Pulumi Delivery</strong><span>runs the <code>remember</code> pipeline</span></div>
   <ph-arrow-right class="flow__arrow" />
   <div class="flow__step"><ph-brain class="flow__icon" /><strong>Memory</strong><span>every next task can recall it</span></div>
 </div>
 
-<FollowAlong class="mt-8" :pages="['delivery', 'memory']" size="11rem" />
+<FollowAlong class="mt-6" :pages="['delivery', 'memory']" size="11rem" />
 
 <style scoped>
 .flow { display: flex; align-items: stretch; gap: 0.4rem; }
@@ -1191,31 +1052,13 @@ divider: true
 <div class="outcome">What you'll learn · 2</div>
 
 <!--
-- About one minute. A memory that every future task reads is powerful, so it gets the same review as code.
+- About four minutes: one for the why, three in the browser. A memory that every future task reads is powerful, so it gets the same review as code.
 - Why not let the agent write it directly? One wrong lesson, or one planted through a ticket, would steer every task after it.
 - The agent's Entire login can only read the memory. Only the pipeline has a login that can write, and only a merge to main starts it.
 - The pipeline is a Pulumi program too: delivery/index.ts. Pulumi Delivery is in public preview.
--->
-
----
-
-# Demo: make the lesson stick
-
-<div class="demo-row"><DemoBadge kind="live" /> Entire, then the pipeline in Pulumi Cloud</div>
-
-<div class="watch">
-  <div class="watch__row"><span class="watch__n">1</span><span>The agent's lesson: one sentence on a trail</span><span class="watch__res">→ proposed</span></div>
-  <div class="watch__row"><span class="watch__n">2</span><span>A human selects <strong>Approve</strong>, then <strong>Merge</strong></span><span class="watch__res watch__res--ok">✓ approved</span></div>
-  <div class="watch__row"><span class="watch__n">3</span><span>The <code>remember</code> pipeline runs</span><span class="watch__res watch__res--ok">✓ saved</span></div>
-  <div class="watch__row"><span class="watch__n">4</span><span>The next task starts with the lesson</span><span class="watch__res watch__res--ok">✓ recalled</span></div>
-</div>
-
-<div class="outcome">What you'll learn · 2</div>
-
-<!--
-- Live demo, Engin, about three minutes. Open the lesson trail, read the sentence out loud, approve it and merge it.
-- The pipeline takes about two minutes. Show it starting, then go on with the last row.
-- Row four is prepared: open the rehearsal task in which the agent got ACME-2 again and found the lesson in memory.
+- Live demo: open the lesson trail, read the sentence out loud, approve it and merge it.
+- The pipeline takes about two minutes. Show it starting, then go on with the last step.
+- The last step is prepared: open the rehearsal task in which the agent got ACME-2 again and found the lesson in memory.
 - Close the red trail after the session.
 -->
 
