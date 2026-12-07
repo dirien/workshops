@@ -770,9 +770,9 @@ divider: true
 - Why: an agent can open ten changes before lunch. Nobody reads ten infrastructure diffs line by line, and the diff does not show what happens to the cloud.
 - Learning outcome 3: review agent-written infrastructure on an Entire Trail, where the intent, the agent session, the review findings and the Pulumi preview check sit with the diff. In Entire, a trail is the equivalent of a pull request.
 - Then use the finished trail from the rehearsal and walk it from top to bottom, in the order of the blocks.
-- Intent: ACME-1 in the title, the reason and the preview summary in the description.
+- Intent: ACME-1 in the title. The preview summary is in the comment the live run left on the ticket: Entire leaves the description of these trails empty.
 - Session: open the session "Pulumi Agent" and show one decision, for example what it recalled from memory. Entire has no built-in support for Pulumi Agents, so a small adapter in the repo (tools/entire-agent-pulumi) turns the task log into an Entire session.
-- Findings: Code review is the one review agent we turned on. It had no findings on this change. Lizzie shows the others.
+- Findings: Code review is the one review agent we turned on. On the finished trail it has one, Medium: the alarm only changes state, so it notifies nobody. The ticket did not ask for a notification. A human decides: ship it now, notification as a follow-up. Lizzie shows the others.
 - Pulumi check: every push to the trail runs pulumi preview on dev, with a link to Pulumi Cloud. Pulumi reports checks, not trail comments.
 - Review stack: Pulumi Deployments creates a copy for the trail, updates it on every commit and destroys it on merge or close. It needs about eight minutes.
 - Source: pulumi.com/docs/integrations/version-control/entire, "Capabilities".

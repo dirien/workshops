@@ -204,7 +204,7 @@ Each open trail with a code change keeps a copy of the shop running in AWS. That
 | 15, hire the agent | `pulumi up` in `agent/`. Open the agent and its role | 8 created | Show `pulumi preview` and the code |
 | 20, "Take ACME-1." | Open the agent, type "Take ACME-1.", go to the next slide | It starts within a minute | Use the finished trail |
 | 21, the agent takes the ticket | Follow the task, then open the new trail and the ticket | Done after three to four minutes. Preview: 1 create | Use the finished trail |
-| 23, review the trail | The **finished** trail: description, session, findings, checks, review stack | Three green checks | Open the deployment in Pulumi Cloud |
+| 23, review the trail | The **finished** trail: session, findings, checks, review stack | Three green checks | Open the deployment in Pulumi Cloud |
 | 28, ship it | **Approve**, then **Merge** the finished trail. Then type "Take ACME-2." | An update of `dev` starts | Show an earlier update |
 | 31, "Take ACME-2." | The agent's answer, then the red trail | The agent pushed no code change. The red trail can't be merged | The red trail is enough |
 | 32, the agent remembers | Read the agent's lesson trail aloud. **Approve**, then **Merge** | The pipeline takes about two minutes | Show an earlier run |
