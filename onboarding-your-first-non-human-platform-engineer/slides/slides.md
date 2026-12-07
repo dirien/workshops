@@ -141,10 +141,10 @@ defaults:
     <div class="loop__mid">SDLC</div>
   </div>
   <div class="say">
-    <p class="say__big">Six steps,<br/>then around again</p>
+    <p class="say__big">Six steps<span v-click="1">,<br/>then around again</span></p>
     <div v-click="1" class="say__who">
       <span class="say__avatar"><ph-user-fill /></span>
-      <p class="say__sub">A person drives<br/>every step.</p>
+      <p class="say__sub">A person or a tool<br/>drives every step.</p>
     </div>
   </div>
 </div>
@@ -166,7 +166,7 @@ defaults:
 
 <!--
 - A quick reminder, twenty seconds. The software development lifecycle: plan, design, build, test, deploy, maintain, and around again. Your team may name the steps differently.
-- Click: the arrow and the person appear. CI/CD already automated a lot of testing and deploying. A person still drove every step: wrote the ticket, the code and the tests, and decided when to ship.
+- Click: "then around again", the arrow and the person appear together. People write the tickets, the code and the tests. Tools such as CI/CD run the tests and the deployments, the way a person set them up.
 - Source: aws.amazon.com/what-is/sdlc lists these six (it says "implement" for build). IBM counts seven.
 -->
 
