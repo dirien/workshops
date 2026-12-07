@@ -180,7 +180,22 @@ bleed: true
   <img class="sec__lines sec__lines--tr" src="/lines/bg-top-right-1.svg" alt="" />
   <img class="sec__lines sec__lines--bl" src="/lines/bg-bottom-left-1.svg" alt="" />
   <div class="sec__inner">
-    <p class="!text-[3rem] !leading-tight !m-0 !mb-6 !text-[var(--p-fg-muted)]">Now it's 2026</p>
+    <h1 class="!text-[8rem] !leading-[1.04] !font-semibold !tracking-tight !m-0 text-[var(--p-primary)]">Now it's 2026</h1>
+  </div>
+</div>
+
+<!--
+- One beat, then the next slide.
+-->
+
+---
+bleed: true
+---
+
+<div class="sec">
+  <img class="sec__lines sec__lines--tr" src="/lines/bg-top-right-1.svg" alt="" />
+  <img class="sec__lines sec__lines--bl" src="/lines/bg-bottom-left-1.svg" alt="" />
+  <div class="sec__inner">
     <h1 class="!text-[8rem] !leading-[1.04] !font-semibold !tracking-tight !m-0 text-[var(--p-primary)]">Agents are everywhere</h1>
   </div>
 </div>
@@ -251,7 +266,7 @@ routeAlias: stage-map
 
 <!--
 - The agenda is one ticket. We hire the agent, give it a ticket, and follow the change until it runs in AWS.
-- The agentic SDLC is the circle from two slides ago. An agent does more of the work, and people keep the decisions.
+- The agentic SDLC is the circle from a moment ago. An agent does more of the work, and people keep the decisions.
 - Then a second ticket, one that should never ship. We look at what stops it.
 - We end with a five-step checklist for your own team, then Q&A. The strip in the corner always shows the stage.
 - Timing: intro 5, hire 14, plan 2, build 7, review 12, ship 4, guardrail 10, checklist 2, questions 4.
