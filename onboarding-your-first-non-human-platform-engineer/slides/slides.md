@@ -129,6 +129,9 @@ defaults:
       <circle cx="230" cy="230" r="176" />
       <path v-for="a in [30, 90, 150, 210, 270, 330]" :key="a" d="M 224 44 L 236 54 L 224 64" :transform="`rotate(${a} 230 230)`" />
     </svg>
+    <svg v-if="$clicks >= 1" class="loop__run" viewBox="0 0 460 460" aria-hidden="true">
+      <g><path d="M 137 230 A 93 93 0 0 1 230 137" /><path d="M 217 123 L 233 137 L 217 151" /></g>
+    </svg>
     <div class="loop__node" style="--a: 0deg"><ph-ticket /><span>Plan</span></div>
     <div class="loop__node" style="--a: 60deg"><ph-pencil-ruler /><span>Design</span></div>
     <div class="loop__node" style="--a: 120deg"><ph-code /><span>Build</span></div>
@@ -139,7 +142,10 @@ defaults:
   </div>
   <div class="say">
     <p class="say__big">Six steps,<br/>then around again</p>
-    <p class="say__sub">A person does the work at every step.</p>
+    <div v-click="1" class="say__who">
+      <span class="say__avatar"><ph-user-fill /></span>
+      <p class="say__sub">A person does the work<br/>at every step.</p>
+    </div>
   </div>
 </div>
 
@@ -148,16 +154,23 @@ defaults:
 .loop { position: relative; width: 34rem; height: 34rem; }
 .loop__line { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--p-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .loop__line circle { opacity: 0.45; }
+.loop__run { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--p-primary); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; animation: loop-in 0.4s ease-out; }
+.loop__run g { transform-origin: 230px 230px; animation: loop-run 5s linear infinite; }
+@keyframes loop-run { to { transform: rotate(360deg); } }
+@keyframes loop-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .loop__run g { animation: none; } }
 .loop__node { position: absolute; top: 50%; left: 50%; width: 8rem; height: 8rem; margin: -4rem 0 0 -4rem; transform: rotate(var(--a)) translateY(-13rem) rotate(calc(-1 * var(--a))); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; border: 2px solid var(--p-primary); border-radius: 50%; background: var(--p-bg-elevated); font-size: 1.45rem; font-weight: 700; }
 .loop__node svg { font-size: 2.5rem; color: var(--p-primary); }
 .loop__mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; font-weight: 700; color: var(--p-fg-muted); pointer-events: none; }
 .say__big { font-size: 3.4rem !important; line-height: 1.2 !important; font-weight: 700; margin: 0 0 1.4rem !important; }
+.say__who { display: flex; align-items: center; gap: 1.8rem; margin-top: 2.4rem; }
+.say__avatar { flex-shrink: 0; width: 8rem; height: 8rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--p-primary); color: #fff; font-size: 5rem; }
 .say__sub { font-size: 2.2rem !important; line-height: 1.35 !important; color: var(--p-fg-muted) !important; margin: 0 !important; }
 </style>
 
 <!--
 - A quick reminder, twenty seconds. The software development lifecycle: plan, design, build, test, deploy, maintain, and around again. Your team may name the steps differently.
-- Tools helped at every step, but a person did the work: wrote the ticket, the code and the tests, and pressed the button.
+- Click: the arrow starts to go around, and the person appears. Tools helped at every step, but a person did the work: wrote the ticket, the code and the tests, and pressed the button.
 -->
 
 ---
