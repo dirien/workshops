@@ -144,6 +144,7 @@ defaults:
     <p class="say__big">Six steps<span v-click="1">,<br/>then around again</span></p>
     <div v-click="1" class="say__who">
       <span class="say__avatar"><ph-user-fill /></span>
+      <span class="say__avatar say__avatar--tool"><ph-gear-six-fill /></span>
       <p class="say__sub">A person or a tool<br/>drives every step.</p>
     </div>
   </div>
@@ -160,13 +161,14 @@ defaults:
 .loop__mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; font-weight: 700; color: var(--p-fg-muted); pointer-events: none; }
 .say__big { font-size: 3.4rem !important; line-height: 1.2 !important; font-weight: 700; margin: 0 0 1.4rem !important; }
 .say__who { display: flex; align-items: center; gap: 1.8rem; margin-top: 2.4rem; }
-.say__avatar { flex-shrink: 0; width: 8rem; height: 8rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--p-primary); color: #fff; font-size: 5rem; }
+.say__avatar { position: relative; z-index: 1; box-sizing: content-box; border: 5px solid var(--p-bg); flex-shrink: 0; width: 8rem; height: 8rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--p-primary); color: #fff; font-size: 5rem; }
+.say__avatar--tool { z-index: 0; margin-left: -3.5rem; background: color-mix(in srgb, var(--p-primary) 18%, var(--p-bg)); color: var(--p-primary); }
 .say__sub { font-size: 2.2rem !important; line-height: 1.35 !important; color: var(--p-fg-muted) !important; margin: 0 !important; }
 </style>
 
 <!--
 - A quick reminder, twenty seconds. The software development lifecycle: plan, design, build, test, deploy, maintain, and around again. Your team may name the steps differently.
-- Click: "then around again", the arrow and the person appear together. People write the tickets, the code and the tests. Tools such as CI/CD run the tests and the deployments, the way a person set them up.
+- Click: "then around again", the arrow, the person and the tool appear together. People write the tickets, the code and the tests. Tools such as CI/CD run the tests and the deployments, the way a person set them up.
 - Source: aws.amazon.com/what-is/sdlc lists these six (it says "implement" for build). IBM counts seven.
 -->
 
