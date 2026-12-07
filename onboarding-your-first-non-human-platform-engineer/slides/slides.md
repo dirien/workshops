@@ -120,6 +120,65 @@ defaults:
 -->
 
 ---
+
+# The SDLC you know
+
+<div class="sdlc">
+  <div class="loop">
+    <svg class="loop__line" viewBox="0 0 460 460" aria-hidden="true">
+      <circle cx="230" cy="230" r="176" />
+      <path v-for="a in [30, 90, 150, 210, 270, 330]" :key="a" d="M 224 44 L 236 54 L 224 64" :transform="`rotate(${a} 230 230)`" />
+    </svg>
+    <div class="loop__node" style="--a: 0deg"><ph-ticket /><span>Plan</span></div>
+    <div class="loop__node" style="--a: 60deg"><ph-pencil-ruler /><span>Design</span></div>
+    <div class="loop__node" style="--a: 120deg"><ph-code /><span>Build</span></div>
+    <div class="loop__node" style="--a: 180deg"><ph-list-checks /><span>Test</span></div>
+    <div class="loop__node" style="--a: 240deg"><ph-rocket-launch /><span>Deploy</span></div>
+    <div class="loop__node" style="--a: 300deg"><ph-wrench /><span>Maintain</span></div>
+    <div class="loop__mid">SDLC</div>
+  </div>
+  <div class="say">
+    <p class="say__big">Six steps,<br/>then around again</p>
+    <p class="say__sub">A person does the work at every step.</p>
+  </div>
+</div>
+
+<style scoped>
+.sdlc { display: grid; grid-template-columns: 34rem 1fr; gap: 6rem; align-items: center; }
+.loop { position: relative; width: 34rem; height: 34rem; }
+.loop__line { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--p-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.loop__line circle { opacity: 0.45; }
+.loop__node { position: absolute; top: 50%; left: 50%; width: 8rem; height: 8rem; margin: -4rem 0 0 -4rem; transform: rotate(var(--a)) translateY(-13rem) rotate(calc(-1 * var(--a))); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; border: 2px solid var(--p-primary); border-radius: 50%; background: var(--p-bg-elevated); font-size: 1.45rem; font-weight: 700; }
+.loop__node svg { font-size: 2.5rem; color: var(--p-primary); }
+.loop__mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; font-weight: 700; color: var(--p-fg-muted); pointer-events: none; }
+.say__big { font-size: 3.4rem !important; line-height: 1.2 !important; font-weight: 700; margin: 0 0 1.4rem !important; }
+.say__sub { font-size: 2.2rem !important; line-height: 1.35 !important; color: var(--p-fg-muted) !important; margin: 0 !important; }
+</style>
+
+<!--
+- A quick reminder, twenty seconds. The software development lifecycle: plan, design, build, test, deploy, maintain, and around again. Your team may name the steps differently.
+- Tools helped at every step, but a person did the work: wrote the ticket, the code and the tests, and pressed the button.
+-->
+
+---
+bleed: true
+---
+
+<div class="sec">
+  <img class="sec__lines sec__lines--tr" src="/lines/bg-top-right-1.svg" alt="" />
+  <img class="sec__lines sec__lines--bl" src="/lines/bg-bottom-left-1.svg" alt="" />
+  <div class="sec__inner">
+    <p class="!text-[3rem] !leading-tight !m-0 !mb-6 !text-[var(--p-fg-muted)]">Now it's 2026</p>
+    <h1 class="!text-[8rem] !leading-[1.04] !font-semibold !tracking-tight !m-0 text-[var(--p-primary)]">Agents are everywhere</h1>
+  </div>
+</div>
+
+<!--
+- Let it stand for a moment. Ask the chat: who already has an agent working in a repo?
+- Then the question for the next slide: what happens to that circle when an agent does the work?
+-->
+
+---
 routeAlias: stage-map
 ---
 
@@ -180,7 +239,7 @@ routeAlias: stage-map
 
 <!--
 - The agenda is one ticket. We hire the agent, give it a ticket, and follow the change until it runs in AWS.
-- Agentic SDLC is the same lifecycle you know. An agent does more of the work, and people keep the decisions.
+- The agentic SDLC is the circle from two slides ago. An agent does more of the work, and people keep the decisions.
 - Then a second ticket, one that should never ship. We look at what stops it.
 - We end with a five-step checklist for your own team, then Q&A. The strip in the corner always shows the stage.
 - Timing: intro 5, hire 14, plan 2, build 7, review 12, ship 4, guardrail 10, checklist 2, questions 4.

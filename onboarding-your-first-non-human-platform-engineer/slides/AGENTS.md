@@ -1,6 +1,6 @@
 # Slides: onboarding-your-first-non-human-platform-engineer
 
-Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 37 slides. Engin presents the Pulumi parts and runs every demo. Lizzie runs no demo: the three Entire deep-dive slides (placeholders until Lizzie fills them in) go deeper into the features.
+Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 39 slides. Engin presents the Pulumi parts and runs every demo. Lizzie runs no demo: the three Entire deep-dive slides (placeholders until Lizzie fills them in) go deeper into the features.
 
 Event page: [pulumi.com/events/onboarding-your-first-non-human-platform-engineer](https://www.pulumi.com/events/onboarding-your-first-non-human-platform-engineer/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops)
 
@@ -25,14 +25,14 @@ One ticket through the agentic SDLC, with Linear, Pulumi Agents and Entire. The 
 
 The Pulumi Agent is the only coding agent in the story. Its session is the one on the trail, and it is the one that uses Continuous Memory. Do not add a second coding agent for either.
 
-1. Intro (5 min, slides 1 to 8): cover, speakers, housekeeping, agenda with the big `StageMap`, what a new hire needs, who does what, the repo.
-2. Hire (14 min, slides 9 to 15, outcomes 1 and 2): why the agent can't have your credentials, the contract (`../agent/index.ts`), the two badges, "Demo: hire the agent", `AGENTS.md`, the Continuous Memory placeholder.
-3. Plan (2 min, slides 16 and 17): ACME-1 in Linear.
-4. Build (7 min, slides 18 to 20): the loop, including the memory recall, and "Demo: the first task" (Engin types "Take ACME-1." in Pulumi Cloud).
-5. Review (12 min, slides 21 to 26, outcome 3): why review needs more than the diff, "Demo: review the trail" (the finished trail, with the agent's session), the Trails and review agents placeholders, the merge gate.
-6. Ship (4 min, slides 27 to 29, outcome 3): the flow, "Demo: ship it". A human merges, Pulumi Deployments applies. Engin types "Take ACME-2." here.
-7. Guardrail (10 min, slides 30 to 34, outcomes 4 and 2): the agent stops at the replace; on a prepared trail, a human pushes it anyway and `protect` and the gate block it. Then the twist: the agent proposes a lesson on a trail, a human merges it, and the `remember` pipeline (Pulumi Delivery) saves it to Continuous Memory.
-8. Wrap (6 min with Q&A, slides 35 to 37, outcome 5): the checklist, "Take it home" with QR codes, Questions.
+1. Intro (5 min, slides 1 to 10): cover, speakers, housekeeping, the classic SDLC as a reminder, "Now it's 2026. Agents are everywhere", agenda with the big `StageMap`, what a new hire needs, who does what, the repo.
+2. Hire (14 min, slides 11 to 17, outcomes 1 and 2): why the agent can't have your credentials, the contract (`../agent/index.ts`), the two badges, "Demo: hire the agent", `AGENTS.md`, the Continuous Memory placeholder.
+3. Plan (2 min, slides 18 and 19): ACME-1 in Linear.
+4. Build (7 min, slides 20 to 22): the loop, including the memory recall, and "Demo: the first task" (Engin types "Take ACME-1." in Pulumi Cloud).
+5. Review (12 min, slides 23 to 28, outcome 3): why review needs more than the diff, "Demo: review the trail" (the finished trail, with the agent's session), the Trails and review agents placeholders, the merge gate.
+6. Ship (4 min, slides 29 to 31, outcome 3): the flow, "Demo: ship it". A human merges, Pulumi Deployments applies. Engin types "Take ACME-2." here.
+7. Guardrail (10 min, slides 32 to 36, outcomes 4 and 2): the agent stops at the replace; on a prepared trail, a human pushes it anyway and `protect` and the gate block it. Then the twist: the agent proposes a lesson on a trail, a human merges it, and the `remember` pipeline (Pulumi Delivery) saves it to Continuous Memory.
+8. Wrap (6 min with Q&A, slides 37 to 39, outcome 5): the checklist, "Take it home" with QR codes, Questions.
 
 Slide patterns: a divider per stage (`divider: true`), Why + building blocks (`.wb`), and short "Demo: ..." slides (`.watch` rows plus `DemoBadge`) that list only what to watch for. No terminal schematics or step-by-step demo slides.
 
