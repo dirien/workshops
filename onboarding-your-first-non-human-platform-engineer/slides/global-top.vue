@@ -27,6 +27,11 @@ const hidden = computed(() => {
   <div v-if="!hidden" class="stage-corner">
     <StageMap size="sm" :page="page" />
   </div>
+  <!-- `speaker: lizzie` in a slide's frontmatter: the slide is Lizzie's. -->
+  <div v-if="fm.speaker === 'lizzie'" class="bookmark">
+    <span class="bookmark__face" style="background-image: url(/img/lizzie-siegle.jpg)" />
+    <span>Lizzie</span>
+  </div>
   <!-- The theme's own page number reads "1 / N" on every page of the PDF, so style.css hides it. -->
   <span class="page-no">{{ page }} / {{ nav.total.value }}</span>
 </template>
@@ -40,6 +45,24 @@ const hidden = computed(() => {
   opacity: 0.75;
   transition: opacity .2s;
 }
+.bookmark {
+  position: absolute;
+  top: 0;
+  right: 13rem;
+  z-index: 20;
+  width: 5.6rem;
+  padding: 0.7rem 0 1.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  background: #5a30c5;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 1rem), 0 100%);
+}
+.bookmark__face { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2px solid #fff; background-size: 230%; background-position: 50% 8%; }
 .page-no {
   position: absolute;
   right: 3.5rem;

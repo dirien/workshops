@@ -34,7 +34,7 @@ defaults:
 
 <!--
 - Welcome. Sixty minutes. Today we onboard a new platform engineer. The new hire is a Pulumi Agent.
-- Engin runs all the demos. Lizzie goes deeper into the Entire features twice: the memory during the hire, and Trails and review agents during the review.
+- Engin runs all the demos. Lizzie introduces Entire, then goes deeper twice: the memory during the hire, and Trails and review agents during the review.
 -->
 
 ---
@@ -289,7 +289,7 @@ routeAlias: stage-map
 - Sources: OpenAI, "Building an AI-Native Engineering Team" (agents work in every phase, people own what reaches production), and Microsoft, "An AI led SDLC" (the deploy step has no agent, only automation). The phase names differ from vendor to vendor.
 - Then a second ticket, one that should never ship. We look at what stops it.
 - We end with a five-step checklist for your own team, then Q&A. The strip in the corner always shows the stage.
-- Timing: intro 5, hire 14, plan 2, build 7, review 12, deploy 4, guardrail 10, checklist 2, questions 4.
+- Timing: intro 7, hire 14, plan 2, build 6, review 11, deploy 4, guardrail 10, checklist 2, questions 4.
 -->
 
 ---
@@ -343,6 +343,43 @@ routeAlias: stage-intro
 - One stateful resource: a DynamoDB table called acme-orders-ledger. Remember the name. It comes back at the end. The services do not use it yet, so it has no arrow.
 - Say it once: the stack is called dev, and today it plays production.
 - All of it is one Pulumi IaC program in TypeScript. The agent itself is a second, separate program. Both are in the workshop folder. The QR code at the end points there.
+- The repo lives on Entire. Handover to Lizzie, about two minutes: what is Entire?
+-->
+
+---
+speaker: lizzie
+---
+
+<!-- LIZZIE: replace -->
+
+# What is Entire?
+
+<div class="ph">
+  <div class="ph__box">
+    <p class="ph__title">Suggested topics to talk about</p>
+    <div class="gpu-caption gpu-caption--accent">Overview: the big picture, no deep dive yet</div>
+    <ul>
+      <li>The Git forge for agent-human collaboration</li>
+      <li>Host your repos on Entire, or mirror them from GitHub</li>
+      <li>Sessions are stored with the code: prompts, responses and tool calls</li>
+      <li>Works with Claude Code, Codex, Cursor and more</li>
+      <li>Later today: Continuous Memory, Trails and review agents</li>
+    </ul>
+  </div>
+  <p class="ph__cap !text-[var(--p-fg-muted)]">Placeholder for Lizzie Siegle (Entire)</p>
+</div>
+
+<!--
+- LIZZIE: this slide is yours, about two minutes. Replace the dashed frame; keep the LIZZIE marker comment until it is done.
+- The big picture only: what Entire is, and why a team with agents needs it. Memory, Trails and review agents each get their own slide later.
+- Cues from Entire's public docs only (entire.com and docs.entire.com):
+  - "The Git forge for agent-human collaboration."
+  - Code hosting: host repositories on Entire's distributed Git network, or mirror existing GitHub repositories and keep GitHub as the source of truth.
+  - Session storage: commits made during an agent session are linked to checkpoints, the code change paired with the prompts, responses and tool calls behind it.
+  - Built-in agents: Antigravity CLI, Claude Code, Codex, Copilot CLI, Cursor, Factory, OpenCode and Pi. Others connect through the Agent Integration Protocol.
+  - The Entire CLI is open source (MIT).
+- Slides only, no demo.
+- Handover back to Engin: the repo is ready, now we hire the agent.
 -->
 
 ---
@@ -528,6 +565,8 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 -->
 
 ---
+speaker: lizzie
+---
 
 <!-- LIZZIE: replace -->
 
@@ -535,7 +574,8 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 
 <div class="ph">
   <div class="ph__box">
-    <div class="gpu-caption gpu-caption--accent">Lizzie's deep dive: teach the rules once</div>
+    <p class="ph__title">Suggested topics to talk about</p>
+    <div class="gpu-caption gpu-caption--accent">Deep dive: teach the rules once</div>
     <ul>
       <li>Shared memory of the project: decisions, rules and lessons learned</li>
       <li>Every new agent session starts with that context</li>
@@ -635,7 +675,7 @@ divider: true
 </div>
 
 <!--
-- Build, about seven minutes.
+- Build, about six minutes.
 - Start the task early and explain the loop on the next slide while the agent works.
 -->
 
@@ -698,7 +738,7 @@ divider: true
 </div>
 
 <!--
-- Review, about twelve minutes: four for Engin's demo, six for Lizzie, two for the gate.
+- Review, about eleven minutes: four for Engin's demo, five for Lizzie, two for the gate.
 - For agent-written infrastructure, the diff is the least interesting part.
 -->
 
@@ -736,9 +776,11 @@ divider: true
 - Pulumi check: every push to the trail runs pulumi preview on dev, with a link to Pulumi Cloud. Pulumi reports checks, not trail comments.
 - Review stack: Pulumi Deployments creates a copy for the trail, updates it on every commit and destroys it on merge or close. It needs about eight minutes.
 - Source: pulumi.com/docs/integrations/version-control/entire, "Capabilities".
-- Handover to Lizzie, about six minutes.
+- Handover to Lizzie, about five minutes.
 -->
 
+---
+speaker: lizzie
 ---
 
 <!-- LIZZIE: replace -->
@@ -747,7 +789,8 @@ divider: true
 
 <div class="ph">
   <div class="ph__box">
-    <div class="gpu-caption gpu-caption--accent">Lizzie's deep dive: the trail as the unit of review</div>
+    <p class="ph__title">Suggested topics to talk about</p>
+    <div class="gpu-caption gpu-caption--accent">Deep dive: the trail as the unit of review</div>
     <ul>
       <li>Start a trail from intent: an issue, a request, or straight from the agent</li>
       <li>Changes, commits, checkpoints and agent sessions grouped together</li>
@@ -773,6 +816,8 @@ divider: true
 -->
 
 ---
+speaker: lizzie
+---
 
 <!-- LIZZIE: replace -->
 
@@ -780,7 +825,8 @@ divider: true
 
 <div class="ph">
   <div class="ph__box">
-    <div class="gpu-caption gpu-caption--accent">Lizzie's deep dive: review agents and Gates</div>
+    <p class="ph__title">Suggested topics to talk about</p>
+    <div class="gpu-caption gpu-caption--accent">Deep dive: review agents and Gates</div>
     <div class="grid grid-cols-3 gap-5 my-2">
       <div class="gpu-card"><div class="gpu-caption gpu-caption--accent">Code review</div><p class="!mt-2 !mb-0 !text-[1.05rem]">Reviews every push and flags what to fix</p></div>
       <div class="gpu-card"><div class="gpu-caption gpu-caption--accent">Security review</div><p class="!mt-2 !mb-0 !text-[1.05rem]">Checks every change for a possible breach</p></div>

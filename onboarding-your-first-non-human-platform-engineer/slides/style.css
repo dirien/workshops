@@ -259,6 +259,7 @@ html {
 /* Lizzie placeholder: dashed frame, cues from the docs, muted caption. */
 .ph { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1rem; }
 .ph__box { flex: 1; min-height: 0; border: 3px dashed color-mix(in srgb, var(--p-primary) 45%, var(--p-border)); border-radius: 18px; padding: 1.6rem 2rem; display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; }
+.ph__title { margin: 0 0 0.4rem !important; font-size: 2rem !important; font-weight: 700; color: var(--p-primary) !important; }
 .ph__box li { font-size: 1.5rem; }
 .ph__box .gpu-caption { font-size: 1.2rem; }
 .ph__cap { margin: 0 !important; font-family: var(--slidev-font-mono); font-size: 1rem !important; letter-spacing: 0.06em; text-align: center; }
