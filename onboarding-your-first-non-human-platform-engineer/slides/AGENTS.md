@@ -25,12 +25,12 @@ One ticket through the agentic SDLC, with Linear, Pulumi Agents and Entire. The 
 
 The Pulumi Agent is the only coding agent in the story. Its session is the one on the trail, and it is the one that uses Continuous Memory. Do not add a second coding agent for either.
 
-1. Intro (5 min, slides 1 to 11): cover, speakers, housekeeping, the classic SDLC as a reminder, "Now it's 2026", "Agents are everywhere", agenda with the big `StageMap`, what a new hire needs, who does what, the repo.
+1. Intro (5 min, slides 1 to 11): cover, speakers, housekeeping, the classic SDLC as a reminder, "Now it's 2026", "Agents are everywhere", agenda (the agentic SDLC with brackets for what agents do and what humans decide) with the big `StageMap`, what a new hire needs, who does what, the repo.
 2. Hire (14 min, slides 12 to 18, outcomes 1 and 2): why the agent can't have your credentials, the contract (`../agent/index.ts`), the two badges, "Demo: hire the agent", `AGENTS.md`, the Continuous Memory placeholder.
 3. Plan (2 min, slides 19 and 20): ACME-1 in Linear.
 4. Build (7 min, slides 21 to 23): the loop, including the memory recall, and "Demo: the first task" (Engin types "Take ACME-1." in Pulumi Cloud).
 5. Review (12 min, slides 24 to 29, outcome 3): why review needs more than the diff, "Demo: review the trail" (the finished trail, with the agent's session), the Trails and review agents placeholders, the merge gate.
-6. Ship (4 min, slides 30 to 32, outcome 3): the flow, "Demo: ship it". A human merges, Pulumi Deployments applies. Engin types "Take ACME-2." here.
+6. Deploy (4 min, slides 30 to 32, outcome 3): the flow, "Demo: ship it". A human merges, Pulumi Deployments applies. Engin types "Take ACME-2." here.
 7. Guardrail (10 min, slides 33 to 37, outcomes 4 and 2): the agent stops at the replace; on a prepared trail, a human pushes it anyway and `protect` and the gate block it. Then the twist: the agent proposes a lesson on a trail, a human merges it, and the `remember` pipeline (Pulumi Delivery) saves it to Continuous Memory.
 8. Wrap (6 min with Q&A, slides 38 to 40, outcome 5): the checklist, "Take it home" with QR codes, Questions.
 
@@ -50,9 +50,9 @@ Every demo note comes from a rehearsal on 2026-12-06, except the live `pulumi up
 
 ## Navigation
 
-- `routeAlias: stage-<name>` on the first slide of each section: `intro`, `hire`, `plan`, `build`, `review`, `ship`, `guardrail`, `wrap`. `components/StageMap.vue` holds the order; the alias is the label.
+- `routeAlias: stage-<name>` on the first slide of each section: `intro`, `hire`, `plan`, `build`, `review`, `deploy`, `guardrail`, `wrap`. `components/StageMap.vue` holds the order; the alias is the label.
 - The agenda slide has `routeAlias: stage-map` and the stage dividers have `divider: true`. Both render `<StageMap size="lg" />`, and `global-top.vue` hides the corner strip on them.
-- `components/DemoBadge.vue` marks the six live demo slides (Hire, Build, Review, Ship, two in Guardrail), all run by Engin. Their titles start with "Demo:".
+- `components/DemoBadge.vue` marks the six live demo slides (Hire, Build, Review, Deploy, two in Guardrail), all run by Engin. Their titles start with "Demo:".
 - `components/QRCode.vue` (copied from `neo-in-a-docker-sandbox/slides/`): one QR code. `components/FollowAlong.vue` shows a row of them with labels, and `docs.ts` holds every link. Codes are on Housekeeping, the stage dividers, the memory slide, "Take it home" and Questions. Keep them at 10rem or larger, so they scan from a video stream. The repo code points to `dirien/workshops`, because `pulumi/workshops` does not have this folder yet.
 - State is carried by a glyph and a word (✓, ✕), never by colour alone. `pre.term` (a terminal schematic) is still in `style.css` if a slide needs one.
 

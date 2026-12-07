@@ -20,7 +20,7 @@ const props = defineProps({
   page: { type: Number, default: 0 },
 })
 
-const ORDER = ['intro', 'hire', 'plan', 'build', 'review', 'ship', 'guardrail', 'wrap']
+const ORDER = ['intro', 'hire', 'plan', 'build', 'review', 'deploy', 'guardrail', 'wrap']
 
 // The alias is also the display name.
 const nameOf = (stage) => stage

@@ -213,43 +213,52 @@ routeAlias: stage-map
 
 <div class="zoom-content">
 
-<div class="grid grid-cols-6 gap-4 mt-2">
-  <div class="gpu-card gpu-card--primary st">
-    <div class="gpu-caption gpu-caption--accent">Hire</div>
-    <ph-user-plus class="st__icon" />
-    <p><strong>One program creates the agent</strong></p>
-    <p class="st__who">Pulumi</p>
-  </div>
+<div class="lanes">
+  <div class="br br--top" style="grid-column: 2 / 5"><ph-robot-fill /> Agents do the work</div>
+  <div class="br br--top" style="grid-column: 6 / 7"><ph-robot-fill /> Agents</div>
   <div class="gpu-card gpu-card--primary st">
     <div class="gpu-caption gpu-caption--accent">Plan</div>
     <ph-ticket class="st__icon" />
-    <p><strong>A ticket says what to do</strong></p>
+    <p><strong>A person writes the ticket</strong></p>
     <p class="st__who">Linear</p>
   </div>
   <div class="gpu-card gpu-card--primary st">
     <div class="gpu-caption gpu-caption--accent">Build</div>
-    <ph-wrench class="st__icon" />
-    <p><strong>The agent takes the ticket</strong></p>
+    <ph-code class="st__icon" />
+    <p><strong>The agent changes the code</strong></p>
     <p class="st__who">Pulumi Agents</p>
+  </div>
+  <div class="gpu-card gpu-card--primary st">
+    <div class="gpu-caption gpu-caption--accent">Test</div>
+    <ph-eye class="st__icon" />
+    <p><strong>The agent previews the change</strong></p>
+    <p class="st__who">Pulumi IaC</p>
   </div>
   <div class="gpu-card gpu-card--primary st">
     <div class="gpu-caption gpu-caption--accent">Review</div>
     <ph-magnifying-glass class="st__icon" />
-    <p><strong>Intent, findings and plan</strong></p>
+    <p><strong>Agents check, a person approves</strong></p>
     <p class="st__who">Entire</p>
   </div>
   <div class="gpu-card gpu-card--primary st">
-    <div class="gpu-caption gpu-caption--accent">Ship</div>
+    <div class="gpu-caption gpu-caption--accent">Deploy</div>
     <ph-rocket-launch class="st__icon" />
-    <p><strong>A human merges</strong></p>
+    <p><strong>A person merges, Pulumi applies</strong></p>
     <p class="st__who">Pulumi Deployments</p>
   </div>
   <div class="gpu-card gpu-card--primary st">
-    <div class="gpu-caption gpu-caption--accent">Guardrail</div>
-    <ph-shield-check class="st__icon" />
-    <p><strong>A bad ticket gets stopped</strong></p>
-    <p class="st__who">All of them</p>
+    <div class="gpu-caption gpu-caption--accent">Maintain</div>
+    <ph-brain class="st__icon" />
+    <p><strong>The agent proposes a lesson</strong></p>
+    <p class="st__who">Continuous Memory</p>
   </div>
+  <div class="br br--bottom" style="grid-column: 1 / 2"><ph-user-fill /> Humans ask</div>
+  <div class="br br--bottom" style="grid-column: 4 / 7"><ph-user-fill /> Humans decide what ships</div>
+</div>
+
+<div class="base">
+  <span><ph-user-plus /><strong>Hire</strong> gives the agent its badges</span>
+  <span><ph-shield-check /><strong>Guardrail</strong> stops a bad ticket</span>
 </div>
 
 </div>
@@ -258,18 +267,28 @@ routeAlias: stage-map
 
 <style scoped>
 .zoom-content { zoom: 1.35; }
-.st { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem 1rem; }
-.st p { margin: 0 !important; font-size: 1.1rem; line-height: 1.3; }
-.st__icon { font-size: 2.2rem; color: var(--p-primary); }
-.st__who { color: var(--p-fg-muted) !important; font-size: 0.95rem !important; margin-top: auto !important; }
+.lanes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem 0.7rem; }
+.st { grid-row: 2; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem 0.8rem; height: 11.5rem; }
+.st p { margin: 0 !important; font-size: 1.05rem; line-height: 1.3; }
+.st__icon { font-size: 2rem; color: var(--p-primary); flex-shrink: 0; }
+.st .st__who { margin-top: auto !important; color: var(--p-fg-muted) !important; font-size: 0.78rem !important; white-space: nowrap; }
+.br { display: flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 1.05rem; font-weight: 700; border: 2.5px solid; }
+.br--top { grid-row: 1; color: var(--p-primary); border-bottom: 0; border-radius: 10px 10px 0 0; padding: 0.3rem 0 0.2rem; }
+.br--bottom { grid-row: 3; color: var(--p-fg); border-top: 0; border-radius: 0 0 10px 10px; padding: 0.2rem 0 0.3rem; }
+.base { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 0.9rem; }
+.base span { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.4rem; font-size: 1rem; border-radius: 10px; background: var(--p-bg-elevated); }
+.base svg { font-size: 1.4rem; color: var(--p-primary); }
 </style>
 
 <!--
-- The agenda is one ticket. We hire the agent, give it a ticket, and follow the change until it runs in AWS.
-- The agentic SDLC is the circle from a moment ago. An agent does more of the work, and people keep the decisions.
+- The agenda is one ticket. We follow it through the agentic SDLC until the change runs in AWS.
+- It is the circle from a moment ago, with two changes. Design moves into the ticket and its "done when". Review becomes its own step, because agents write more than people can read.
+- Top brackets: agents build, test, do the first review and propose lessons. Bottom brackets: a person asks for the change, and a person decides what ships and what gets remembered. Review sits in both.
+- Under it all: first we hire the agent, with badges that can look but not touch.
+- Sources: OpenAI, "Building an AI-Native Engineering Team" (agents work in every phase, people own what reaches production), and Microsoft, "An AI led SDLC" (the deploy step has no agent, only automation). The phase names differ from vendor to vendor.
 - Then a second ticket, one that should never ship. We look at what stops it.
 - We end with a five-step checklist for your own team, then Q&A. The strip in the corner always shows the stage.
-- Timing: intro 5, hire 14, plan 2, build 7, review 12, ship 4, guardrail 10, checklist 2, questions 4.
+- Timing: intro 5, hire 14, plan 2, build 7, review 12, deploy 4, guardrail 10, checklist 2, questions 4.
 -->
 
 ---
@@ -285,7 +304,7 @@ routeAlias: stage-intro
   <div class="map__row" v-click="1"><span class="map__need"><ph-identification-badge />Scoped access</span><span>Read-only badges: AWS and Pulumi</span><span class="map__day">Hire</span></div>
   <div class="map__row" v-click="2"><span class="map__need"><ph-book-open />The house rules</span><span><code>AGENTS.md</code> + Continuous Memory</span><span class="map__day">Hire</span></div>
   <div class="map__row" v-click="3"><span class="map__need"><ph-ticket />A first task</span><span>A small ticket in Linear</span><span class="map__day">Plan, Build</span></div>
-  <div class="map__row" v-click="4"><span class="map__need"><ph-magnifying-glass />A code review</span><span>Entire Trail + Pulumi preview check</span><span class="map__day">Review, Ship</span></div>
+  <div class="map__row" v-click="4"><span class="map__need"><ph-magnifying-glass />A code review</span><span>Entire Trail + Pulumi preview check</span><span class="map__day">Review, Deploy</span></div>
   <div class="map__row" v-click="5"><span class="map__need"><ph-shield-check />Room to make a mistake</span><span>A merge gate in front of production</span><span class="map__day">Guardrail</span></div>
 </div>
 
@@ -968,7 +987,7 @@ divider: true
 -->
 
 ---
-routeAlias: stage-ship
+routeAlias: stage-deploy
 divider: true
 ---
 
@@ -976,7 +995,7 @@ divider: true
   <img class="sec__lines sec__lines--tr" src="/lines/bg-top-right-1.svg" alt="" />
   <img class="sec__lines sec__lines--bl" src="/lines/bg-bottom-left-1.svg" alt="" />
   <div class="sec__inner">
-    <p class="sec__kicker">Ship</p>
+    <p class="sec__kicker">Deploy</p>
     <h1 class="!text-[4.6rem] !leading-tight !font-semibold !tracking-tight !m-0 text-[var(--p-primary)] !max-w-[95%]">A human merges</h1>
     <p class="sec__sub">Then Pulumi Deployments applies</p>
     <FollowAlong class="sec__docs" :pages="['deployments']" size="12rem" />
@@ -985,7 +1004,7 @@ divider: true
 </div>
 
 <!--
-- Ship, about four minutes.
+- Deploy, about four minutes.
 -->
 
 ---
@@ -1133,7 +1152,7 @@ divider: true
 
 <!--
 - Live demo, Engin, about four minutes. Two layers.
-- Layer one, the agent. It started during Ship. In the rehearsals it previewed the rename, saw the replace, threw its change away and explained the risk in the task and on the ticket.
+- Layer one, the agent. It started during Deploy. In the rehearsals it previewed the rename, saw the replace, threw its change away and explained the risk in the task and on the ticket.
 - Layer two, for when someone does it anyway: open the red trail you prepared, with the same two-line diff pushed by a human.
 - Ask the room: would you approve this? It compiles, the types check, the name is shorter. A human in a hurry says yes.
 - In the first run the Code review agent caught it, with a high finding that quoted the house rule. Good, but that is a model's opinion, and our Findings gate is off. The Pulumi check is the plan against the real stack, and it blocks.
