@@ -54,6 +54,7 @@ Every demo note comes from a rehearsal on 2026-12-06, except the live `pulumi up
 - The agenda slide has `routeAlias: stage-map` and the stage dividers have `divider: true`. Both render `<StageMap size="lg" />`, and `global-top.vue` hides the corner strip on them.
 - `components/DemoBadge.vue` marks the six live demo slides (Hire, Build, Review, Deploy, two in Guardrail), all run by Engin. Their titles start with "Demo:".
 - `components/QRCode.vue` (copied from `neo-in-a-docker-sandbox/slides/`): one QR code. `components/FollowAlong.vue` shows a row of them with labels, and `docs.ts` holds every link. Codes are on Housekeeping, the stage dividers, the memory slide, "Take it home" and Questions. Keep them at 10rem or larger, so they scan from a video stream. The repo code points to `dirien/workshops`, because `pulumi/workshops` does not have this folder yet.
+- The architecture picture (slide 10) is `public/img/architecture.svg`, in the hand-drawn Excalidraw style with AWS icons. `diagrams/architecture.mmd` is the Mermaid source; it was converted with `@excalidraw/mermaid-to-excalidraw` and then laid out by hand. To change it, open `diagrams/architecture.excalidraw` on excalidraw.com and export the SVG again.
 - State is carried by a glyph and a word (✓, ✕), never by colour alone. `pre.term` (a terminal schematic) is still in `style.css` if a slide needs one.
 
 ## Rules

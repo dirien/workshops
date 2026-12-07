@@ -335,46 +335,11 @@ routeAlias: stage-intro
 
 # The repo it joins: acme-commerce on AWS
 
-<div class="zoom-content">
-
-<div class="arch">
-  <div class="gpu-card arch__box">
-    <ph-globe class="arch__icon" />
-    <div class="gpu-caption gpu-caption--accent">API Gateway → internal ALB</div>
-    <p><code>/orders*</code> → orders</p>
-    <p><code>/products*</code> <code>/reservations*</code> → inventory</p>
-  </div>
-  <div class="gpu-card gpu-card--primary arch__box">
-    <ph-cube class="arch__icon" />
-    <div class="gpu-caption gpu-caption--accent">ECS Fargate · two Go services</div>
-    <p><strong>orders</strong> on port 8080</p>
-    <p><strong>inventory</strong> on port 8081</p>
-    <p class="arch__muted">health check <code>/healthz</code></p>
-  </div>
-  <div class="gpu-card arch__box">
-    <ph-stack class="arch__icon" />
-    <div class="gpu-caption gpu-caption--accent">Around it</div>
-    <p>ECR for the images</p>
-    <p>DynamoDB <code>acme-orders-ledger</code></p>
-    <p class="arch__muted">one Pulumi IaC program. Its stack <code>dev</code> plays production today</p>
-  </div>
-</div>
-
-</div>
-
-<style scoped>
-.zoom-content { zoom: 1.2; }
-.arch code { white-space: nowrap; }
-.arch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-.arch__box { display: flex; flex-direction: column; gap: 0.55rem; }
-.arch__box p { margin: 0 !important; font-size: 1.1rem; }
-.arch__icon { font-size: 2.2rem; color: var(--p-primary); }
-.arch__muted { color: var(--p-fg-muted) !important; }
-</style>
+<img src="/img/architecture.svg" class="w-full" alt="Customers reach API Gateway, the only way in. It forwards to an internal load balancer, which routes /orders and /products to two Go services on ECS Fargate, orders and inventory. Orders calls inventory. The images come from ECR. The DynamoDB table acme-orders-ledger is highlighted. All of it is the Pulumi stack dev, our production today." />
 
 <!--
 - This is the repo the agent joins. acme-commerce: two Go services on ECS Fargate. API Gateway is the only public endpoint; behind it, an internal ALB routes by path.
-- One stateful resource: a DynamoDB table called acme-orders-ledger. Remember the name. It comes back at the end.
+- One stateful resource: a DynamoDB table called acme-orders-ledger. Remember the name. It comes back at the end. The services do not use it yet, so it has no arrow.
 - Say it once: the stack is called dev, and today it plays production.
 - All of it is one Pulumi IaC program in TypeScript. The agent itself is a second, separate program. Both are in the workshop folder. The QR code at the end points there.
 -->
