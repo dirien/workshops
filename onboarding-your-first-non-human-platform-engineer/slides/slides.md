@@ -130,7 +130,7 @@ defaults:
       <path v-for="a in [30, 90, 150, 210, 270, 330]" :key="a" d="M 224 44 L 236 54 L 224 64" :transform="`rotate(${a} 230 230)`" />
     </svg>
     <svg v-if="$clicks >= 1" class="loop__run" viewBox="0 0 460 460" aria-hidden="true">
-      <g><path d="M 137 230 A 93 93 0 0 1 230 137" /><path d="M 217 123 L 233 137 L 217 151" /></g>
+      <path d="M 261.8 142.6 A 93 93 0 1 1 190.7 145.7" /><path d="M 217 123 L 233 137 L 217 151" transform="rotate(-25 230 230)" />
     </svg>
     <div class="loop__node" style="--a: 0deg"><ph-ticket /><span>Plan</span></div>
     <div class="loop__node" style="--a: 60deg"><ph-pencil-ruler /><span>Design</span></div>
@@ -144,7 +144,7 @@ defaults:
     <p class="say__big">Six steps,<br/>then around again</p>
     <div v-click="1" class="say__who">
       <span class="say__avatar"><ph-user-fill /></span>
-      <p class="say__sub">A person does the work<br/>at every step.</p>
+      <p class="say__sub">A person drives<br/>every step.</p>
     </div>
   </div>
 </div>
@@ -154,11 +154,7 @@ defaults:
 .loop { position: relative; width: 34rem; height: 34rem; }
 .loop__line { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--p-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .loop__line circle { opacity: 0.45; }
-.loop__run { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--p-primary); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; animation: loop-in 0.4s ease-out; }
-.loop__run g { transform-origin: 230px 230px; animation: loop-run 5s linear infinite; }
-@keyframes loop-run { to { transform: rotate(360deg); } }
-@keyframes loop-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .loop__run g { animation: none; } }
+.loop__run { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--p-primary); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .loop__node { position: absolute; top: 50%; left: 50%; width: 8rem; height: 8rem; margin: -4rem 0 0 -4rem; transform: rotate(var(--a)) translateY(-13rem) rotate(calc(-1 * var(--a))); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; border: 2px solid var(--p-primary); border-radius: 50%; background: var(--p-bg-elevated); font-size: 1.45rem; font-weight: 700; }
 .loop__node svg { font-size: 2.5rem; color: var(--p-primary); }
 .loop__mid { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; font-weight: 700; color: var(--p-fg-muted); pointer-events: none; }
@@ -170,7 +166,8 @@ defaults:
 
 <!--
 - A quick reminder, twenty seconds. The software development lifecycle: plan, design, build, test, deploy, maintain, and around again. Your team may name the steps differently.
-- Click: the arrow starts to go around, and the person appears. Tools helped at every step, but a person did the work: wrote the ticket, the code and the tests, and pressed the button.
+- Click: the arrow and the person appear. CI/CD already automated a lot of testing and deploying. A person still drove every step: wrote the ticket, the code and the tests, and decided when to ship.
+- Source: aws.amazon.com/what-is/sdlc lists these six (it says "implement" for build). IBM counts seven.
 -->
 
 ---
@@ -305,7 +302,7 @@ routeAlias: stage-intro
   <div class="who__row" v-click="1"><ph-ticket class="who__icon" /><strong>Linear</strong><span>says what</span></div>
   <div class="who__row" v-click="2"><ph-robot class="who__icon" /><strong>The agent</strong><span>does the work</span></div>
   <div class="who__row" v-click="3"><ph-path class="who__icon" /><strong>Entire</strong><span>shows why</span></div>
-  <div class="who__row" v-click="4"><ph-eye class="who__icon" /><strong>Pulumi</strong><span>proves what will change</span></div>
+  <div class="who__row" v-click="4"><ph-eye class="who__icon" /><strong>Pulumi</strong><span>previews what will change</span></div>
 </div>
 
 <style scoped>
@@ -317,7 +314,7 @@ routeAlias: stage-intro
 
 <!--
 - Linear says what: the ticket. The agent does the work: a Pulumi Agent in Pulumi Cloud.
-- Entire shows why: the trail keeps the intent next to the change. Pulumi proves what will change: the preview is the plan against the real stack.
+- Entire shows why: the trail keeps the intent next to the change. Pulumi previews what will change: the preview is the plan against the real stack.
 - Linear does not start the agent by itself today. A person does, in Pulumi Cloud.
 -->
 
@@ -397,16 +394,16 @@ divider: true
 <div class="wb">
   <div class="wb__why">
     <div class="gpu-caption gpu-caption--accent">Why</div>
-    <p>An agent runs commands faster than you can read them, and it acts on whatever text it reads: the repo, an issue, a log line.</p>
-    <p>Most teams hand it the developer's own credentials. Admin, and it never expires.</p>
-    <p class="wb__punch">If it can apply, one bad prompt is an outage.</p>
+    <p>An agent runs commands faster than you can read them, and it can act on any text it reads: the repo, an issue, a log line.</p>
+    <p>The easy setup is the developer's own credentials. Often that means admin, for far longer than one task.</p>
+    <p class="wb__punch">If it can apply, one bad prompt can be an outage.</p>
   </div>
   <div class="wb__blocks">
     <div class="gpu-caption gpu-caption--accent">Building blocks</div>
     <div class="wb__block" v-click="1"><ph-key class="wb__icon" /><span class="wb__name">The key cabinet: Pulumi ESC</span><span class="wb__role">Hands out AWS credentials that expire after an hour</span></div>
-    <div class="wb__block" v-click="2"><ph-identification-badge class="wb__icon" /><span class="wb__name">The AWS badge: look, don't touch</span><span class="wb__role">Sees the infrastructure, not the data, and writes nothing</span></div>
+    <div class="wb__block" v-click="2"><ph-identification-badge class="wb__icon" /><span class="wb__name">The AWS badge: look, don't touch</span><span class="wb__role">Sees the table, not the rows, and writes nothing</span></div>
     <div class="wb__block" v-click="3"><ph-identification-card class="wb__icon" /><span class="wb__name">The Pulumi badge: preview only</span><span class="wb__role">Reading the stack is all a plan needs</span></div>
-    <div class="wb__block" v-click="4"><ph-rocket-launch class="wb__icon" /><span class="wb__name">The deploy keys: not for the agent</span><span class="wb__role">Only Pulumi Deployments applies, after a human merges</span></div>
+    <div class="wb__block" v-click="4"><ph-rocket-launch class="wb__icon" /><span class="wb__name">The deploy keys: not for the agent</span><span class="wb__role">Only Pulumi Deployments uses them. <code>dev</code> changes after a human merges</span></div>
   </div>
 </div>
 
@@ -414,7 +411,7 @@ divider: true
 
 <!--
 - Why first. An agent is fast and literal. It will run the next command before you have read the last one, and it acts on text it reads, including text someone else wrote into an issue or a log. That is prompt injection, and it is not hypothetical.
-- The usual setup: the agent runs in your terminal with your AWS profile. That is admin, it does not expire, and nobody ever decided to hand it over.
+- The usual setup: the agent runs in your terminal with your AWS profile. That is often admin, sometimes with keys that never expire, and nobody ever decided to hand it over.
 - So the building blocks. One: a Pulumi ESC environment, agent-readonly, that trades OIDC for AWS credentials. Two: the AWS role behind it can read infrastructure only. Three: the agent's Pulumi Cloud role can read one stack, which is enough for a preview. Four: the deploy credentials live in acme-commerce/deploy, and the agent's role can't open it.
 - The agent proposes, the pipeline applies. Between the two sits the review.
 -->
@@ -464,7 +461,8 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 <!--
 - This is the real resource from agent/index.ts, slightly shortened. A Pulumi Agent is a resource like any other, so a change to its job goes through review.
 - Job description: the instructions. Role: a Pulumi Cloud role that only this agent uses. Tools: Linear, and nothing else from the integrations list.
-- Manager: approvalMode balanced. Pulumi approves routine requests and waits for a person on sensitive ones, such as pulumi up.
+- Manager: approvalMode balanced. Pulumi approves routine requests and waits for a person on sensitive ones, such as pulumi up. It does not check every shell command or integration call.
+- If someone asks: agents as code needs the Pro or Enterprise edition of Pulumi Cloud.
 - Say it clearly: instructions guide the agent, they do not stop it. The badges stop it. That is the next slide.
 - The program is not in the repo the agent works on. It cannot edit its own contract.
 - Source: pulumi.com/docs/ai/agents/as-code and pulumi.com/docs/ai/agents/permissions.
@@ -480,8 +478,8 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
   <div class="gpu-card gpu-card--primary bd">
     <ph-identification-badge class="bd__icon" />
     <div class="gpu-caption gpu-caption--accent">AWS badge, through Pulumi ESC</div>
-    <p><strong>✓</strong> Sees every resource</p>
-    <p><strong>✕</strong> Reads no data: the table, not the rows</p>
+    <p><strong>✓</strong> Sees the infrastructure</p>
+    <p><strong>✕</strong> Common data reads denied: the table, not the rows</p>
     <p><strong>✕</strong> Changes nothing</p>
     <p class="bd__muted">IAM role <code>acme-agent-readonly</code></p>
   </div>
@@ -495,6 +493,8 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
   </div>
 </div>
 
+<p class="bd__limit"><strong>Before real production:</strong> trail previews run branch code with the deploy credentials.<br/>Give them read-only ones.</p>
+
 </div>
 
 <style scoped>
@@ -502,6 +502,7 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 .bd { display: flex; flex-direction: column; gap: 0.6rem; }
 .bd p { margin: 0 !important; font-size: 1.25rem; }
 .bd__icon { font-size: 2.4rem; color: var(--p-primary); }
+.bd__limit { margin: 1.2rem 0 0 !important; font-size: 1.1rem !important; color: var(--p-fg-muted) !important; }
 .bd__muted { color: var(--p-fg-muted) !important; font-size: 1rem !important; }
 </style>
 
@@ -784,7 +785,7 @@ divider: true
 <div class="wb">
   <div class="wb__why">
     <div class="gpu-caption gpu-caption--accent">Why</div>
-    <p>Agents open more changes than a team can read line by line.</p>
+    <p>Agents can open more changes than a team can read line by line.</p>
     <p>For infrastructure, the diff shows code. It does not show what happens to the cloud.</p>
     <p class="wb__punch">Review the intent, the session and the plan, next to the diff.</p>
   </div>
@@ -896,7 +897,7 @@ divider: true
 - Cues from Entire's public docs only:
   - docs.entire.com/guides/trails/agents: Agents are configurable AI jobs that review the changes on a trail, in isolated cloud sandboxes or on your own machine. Each reports a score and flags Findings. Presets: Code review (reviews every push and flags what needs to be fixed), Security review (checks every change for anything that could lead to a security breach), Slop (catches sloppy patterns and drift before merge). Custom agents are possible, for example a Migration Risk agent.
   - docs.entire.com/guides/trails/overview: each eval shows the current run next to the last five runs; the agent keeps correcting and pushing until the scores stabilize.
-  - docs.entire.com/guides/trails/gates: Gates are merge requirements. Up to Date, Human Review, Findings (severity threshold, default high), Checks. Every bypass is recorded on the trail.
+  - docs.entire.com/guides/trails/gates: Gates are merge requirements. Up to Date, Human Review, Findings (severity threshold, default high), Checks (CI checks from GitHub, only on GitHub mirrors; the Pulumi plugin has its own gate). Every bypass is recorded on the trail.
 - No demo here.
 - Handover back to Engin on the next slide: the Pulumi check is one of the things a gate can require.
 -->

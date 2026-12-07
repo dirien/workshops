@@ -6,14 +6,13 @@ import { useNav, useSlideContext } from '@slidev/client'
 // the end, and the slides that render the big strip themselves (the agenda slide,
 // detected by its routeAlias, and the stage dividers, which set `divider: true`).
 //
-// In the live deck the slide context is the current slide. In export (print mode)
-// every slide renders at once with nav stuck at 1, so the slide's own context is
-// what keeps the strip correct in the PNGs; nav is the fallback only.
+// In export (print mode) every slide renders at once and useNav() is stuck at 1.
+// The context's own $nav is fixed to the slide being printed, so it comes first.
 const nav = useNav()
 let ctx = null
 try { ctx = useSlideContext() } catch { ctx = null }
 
-const page = computed(() => unref(ctx?.$page) || nav.currentSlideNo?.value || 1)
+const page = computed(() => unref(unref(ctx?.$nav)?.currentSlideNo) || nav.currentSlideNo?.value || 1)
 // Frontmatter by page number from the slide list; the slide context's own
 // $frontmatter does not carry routeAlias.
 const fm = computed(() => nav.slides?.value?.[page.value - 1]?.meta?.slide?.frontmatter ?? {})
@@ -28,6 +27,8 @@ const hidden = computed(() => {
   <div v-if="!hidden" class="stage-corner">
     <StageMap size="sm" :page="page" />
   </div>
+  <!-- The theme's own page number reads "1 / N" on every page of the PDF, so style.css hides it. -->
+  <span class="page-no">{{ page }} / {{ nav.total.value }}</span>
 </template>
 
 <style scoped>
@@ -38,6 +39,15 @@ const hidden = computed(() => {
   z-index: 20;
   opacity: 0.75;
   transition: opacity .2s;
+}
+.page-no {
+  position: absolute;
+  right: 3.5rem;
+  bottom: 1.6rem;
+  z-index: 20;
+  font-size: 0.8rem;
+  color: var(--p-fg-muted);
+  font-variant-numeric: tabular-nums;
 }
 .stage-corner:hover { opacity: 1; }
 </style>
