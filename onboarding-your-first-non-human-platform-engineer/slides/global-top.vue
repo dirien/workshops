@@ -19,10 +19,10 @@ const fm = computed(() => nav.slides?.value?.[page.value - 1]?.meta?.slide?.fron
 
 const hidden = computed(() => {
   const f = fm.value
-  return f.routeAlias === 'stage-map' || f.divider === true || ['cover', 'end'].includes(f.layout) || f.bleed === true
+  return f.routeAlias === 'stage-map' || f.divider === true || ['cover', 'end'].includes(f.layout) || f.bleed === true || !!f.video
 })
 
-// `video: <name>` in a slide's frontmatter: the last click plays the demo full screen.
+// `video: <name>` in a slide's frontmatter: the demo video fills the slide, and the first click plays it.
 const video = computed(() => (nav.isPrintMode.value ? null : fm.value.video))
 </script>
 
@@ -35,9 +35,9 @@ const video = computed(() => (nav.isPrintMode.value ? null : fm.value.video))
     <span class="bookmark__face" style="background-image: url(/img/lizzie-siegle.jpg)" />
     <span>Lizzie</span>
   </div>
-  <DemoVideo v-if="video" :key="video" :name="video" :active="nav.clicks.value >= fm.clicks" />
+  <DemoVideo v-if="video" :key="video" :name="video" :active="nav.clicks.value > 0" @start="nav.next()" />
   <!-- The theme's own page number reads "1 / N" on every page of the PDF, so style.css hides it. -->
-  <span class="page-no">{{ page }} / {{ nav.total.value }}</span>
+  <span v-if="!fm.video" class="page-no">{{ page }} / {{ nav.total.value }}</span>
 </template>
 
 <style scoped>

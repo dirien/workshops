@@ -126,7 +126,7 @@ pulumi up
 ### 6. Linear
 
 1. Create a team only for the demo, with the key ACME.
-2. Create ACME-1, "Alert us when the shop returns 5xx errors". The text is on slide 19.
+2. Create ACME-1, "Alert us when the shop returns 5xx errors". The text is on slide 20.
 3. Create ACME-2, "Rename the ledger key to id. Should be a quick tidy-up."
 4. In Pulumi Cloud, add the [Linear integration](https://www.pulumi.com/docs/ai/agents/integrations/linear/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops) with a personal API key that can only see this team. The agent's comments appear under the name of the key's owner.
 
@@ -158,7 +158,7 @@ entire repo protection add /et/$ENTIRE_PROJECT/acme-commerce-infra main --server
    - Limit who may bypass a gate to yourself. You can't approve a trail you opened yourself, so for resets you merge with `entire trail merge <number> --force`.
 2. **Check the dates.** `entire service-account secret list $ENTIRE_PROJECT/memory-writer` shows when the secret expires. Do the same for `acme-platform-engineer`.
 3. **Rehearse once from start to end**, as in [On stage](#on-stage). Time the `pulumi up` that hires the agent: it has not been timed from zero.
-4. **Keep the task that recalls the lesson.** After the pipeline has saved the lesson, type "Take ACME-2." once more. The agent finds the lesson and stops. Bookmark this task for slide 32.
+4. **Keep the task that recalls the lesson.** After the pipeline has saved the lesson, type "Take ACME-2." once more. The agent finds the lesson and stops. Bookmark this task for slide 37.
 5. **[Reset](#reset-after-a-rehearsal).**
 6. **Prepare the finished trail for ACME-1.** Type "Take ACME-1." and wait until all three Pulumi checks are green, about eight minutes. Delete the agent's comment on ACME-1, or the live run may decide that the work is done.
 7. **Prepare the red trail.** A human pushes the rename:

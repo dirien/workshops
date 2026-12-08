@@ -1,6 +1,6 @@
 # Slides: onboarding-your-first-non-human-platform-engineer
 
-Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 35 slides. Engin presents the Pulumi parts and runs every demo. Lizzie runs no demo: Lizzie's four slides are one Entire overview and three deep dives.
+Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 41 slides. Engin presents the Pulumi parts and runs every demo. Lizzie runs no demo: Lizzie's four slides are one Entire overview and three deep dives.
 
 Event page: [pulumi.com/events/onboarding-your-first-non-human-platform-engineer](https://www.pulumi.com/events/onboarding-your-first-non-human-platform-engineer/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops)
 
@@ -26,13 +26,13 @@ One ticket through the agentic SDLC, with Linear, Pulumi Agents and Entire. The 
 The Pulumi Agent is the only coding agent in the story. Its session is the one on the trail, and it is the one that uses Continuous Memory. Do not add a second coding agent for either.
 
 1. Intro (7 min, slides 1 to 11): cover, speakers, housekeeping, the classic SDLC as a reminder, "Now it's 2026", "Agents are everywhere", the agenda (the agentic SDLC with brackets for what agents do and what humans decide, plus the big `StageMap`), what a new hire needs, the repo. The stack `dev` plays production. Then Lizzie's overview, "What is Entire?".
-2. Hire (14 min, slides 12 to 17, outcomes 1 and 2): the contract (`../agent/index.ts`), the two badges and why, "Demo: hire the agent", `AGENTS.md`, Lizzie on Continuous Memory.
-3. Plan (2 min, slides 18 and 19): ACME-1 in Linear.
-4. Build (6 min, slides 20 and 21): "Demo: the agent takes the ticket". Engin types "Take ACME-1." in Pulumi Cloud and explains the loop while it works.
-5. Review (11 min, slides 22 to 26, outcome 3): "Demo: review the trail" (the finished trail, with the agent's session), Lizzie on Trails and Gates, the merge gate.
-6. Deploy (4 min, slides 27 and 28, outcome 3): "Demo: ship it". A human merges, Pulumi Deployments applies. Engin types "Take ACME-2." here.
-7. Guardrail (10 min, slides 29 to 32, outcomes 4 and 2): "Would you approve this?" shows the diff and asks before it answers. Then the agent stops at the replace; on a prepared trail, a human pushes it anyway and `protect` and the gate block it. Then the twist: the agent proposes a lesson on a trail, a human merges it, and the `remember` pipeline (Pulumi Delivery) saves it to Continuous Memory.
-8. Wrap (6 min with Q&A, slides 33 to 35, outcome 5): the checklist (mirrors the five needs on slide 9), "Take it home" with QR codes, Questions.
+2. Hire (14 min, slides 12 to 18, outcomes 1 and 2): the contract (`../agent/index.ts`), the two badges and why, "Demo: hire the agent", `AGENTS.md`, Lizzie on Continuous Memory.
+3. Plan (2 min, slides 19 and 20): ACME-1 in Linear.
+4. Build (6 min, slides 21 to 23): "Demo: the agent takes the ticket". Engin types "Take ACME-1." in Pulumi Cloud and explains the loop while it works.
+5. Review (11 min, slides 24 to 29, outcome 3): "Demo: review the trail" (the finished trail, with the agent's session), Lizzie on Trails and Gates, the merge gate.
+6. Deploy (4 min, slides 30 to 32, outcome 3): "Demo: ship it". A human merges, Pulumi Deployments applies. Engin types "Take ACME-2." here.
+7. Guardrail (10 min, slides 33 to 38, outcomes 4 and 2): "Would you approve this?" shows the diff and asks before it answers. Then the agent stops at the replace; on a prepared trail, a human pushes it anyway and `protect` and the gate block it. Then the twist: the agent proposes a lesson on a trail, a human merges it, and the `remember` pipeline (Pulumi Delivery) saves it to Continuous Memory.
+8. Wrap (6 min with Q&A, slides 39 to 41, outcome 5): the checklist (mirrors the five needs on slide 9), "Take it home" with QR codes, Questions.
 
 Slide patterns: a divider per stage (`divider: true`), Why + building blocks (`.wb`), and "Demo: ..." slides with a `DemoBadge`. Say each thing on one slide: when a concept slide already lists what the demo shows, put the `DemoBadge` on it instead of adding a second slide. No terminal schematics.
 
@@ -51,7 +51,7 @@ Every demo note comes from a rehearsal on 2026-12-06, except the live `pulumi up
 - `routeAlias: stage-<name>` on the first slide of each section: `intro`, `hire`, `plan`, `build`, `review`, `deploy`, `guardrail`, `wrap`. `components/StageMap.vue` holds the order; the alias is the label.
 - The agenda slide has `routeAlias: stage-map` and the stage dividers have `divider: true`. Both render `<StageMap size="lg" />`, and `global-top.vue` hides the corner strip on them.
 - `components/DemoBadge.vue` marks the six demo slides (Hire, Build, Review, Deploy, two in Guardrail) as live or recorded. Their titles start with "Demo:". Deploy is live, because Engin merges the trail there.
-- `components/DemoVideo.vue` plays a demo full screen on the last click of a slide with `video: <name>` and `clicks: <n>` in its frontmatter. `clicks` is the number of `v-click` steps plus one. Space pauses. The files are `../recordings/<name>.mp4`, which Git ignores; without them that click shows nothing. The PDF export never shows the videos.
+- `components/DemoVideo.vue` plays a demo on its own slide, right after the demo slide: `video: <name>`, `clicks: 1` and `transition: none` in the frontmatter, and a `.vid` title card as the body. The first click plays the video, Space pauses, the next click goes on. The files are `../recordings/<name>.mp4`, which Git ignores; without them, and in the PDF, the slide shows the title card.
 - `components/QRCode.vue` (copied from `neo-in-a-docker-sandbox/slides/`): one QR code. `components/FollowAlong.vue` shows a row of them with labels, and `docs.ts` holds every link. Codes are on Housekeeping, the stage dividers, the memory slide, "Take it home" and Questions. Keep them at 10rem or larger, so they scan from a video stream. The repo code points to `dirien/workshops`, because `pulumi/workshops` does not have this folder yet.
 - The architecture picture (slide 10) is `public/img/architecture.svg`, in the hand-drawn Excalidraw style with AWS icons. `diagrams/architecture.mmd` is the Mermaid source; it was converted with `@excalidraw/mermaid-to-excalidraw` and then laid out by hand. To change it, open `diagrams/architecture.excalidraw` on excalidraw.com export the SVG again (no background), and run `python3 diagrams/dark.py` for the dark variant.
 - State is carried by a glyph and a word (✓, ✕), never by colour alone. `pre.term` (a terminal schematic) is still in `style.css` if a slide needs one.

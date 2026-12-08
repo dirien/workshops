@@ -1,10 +1,11 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-// A full-slide demo video. `global-top.vue` shows it on the last click of every
-// slide that sets `video: <name>` (and `clicks: <n>`) in its frontmatter.
-// The files are in ../recordings, which Git ignores. Without them, nothing shows.
+// A full-slide demo video. `global-top.vue` shows it on every slide that sets
+// `video: <name>` and `clicks: 1` in its frontmatter. The first click plays it.
+// The files are in ../recordings, which Git ignores. Without them, the slide shows its title card.
 const props = defineProps({ name: String, active: Boolean })
+const emit = defineEmits(['start'])
 const files = import.meta.glob('../../recordings/*.mp4', { eager: true, query: '?url', import: 'default' })
 const src = files[`../../recordings/${props.name}.mp4`]
 const el = ref(null)
@@ -19,6 +20,7 @@ function apply(paused, time) {
 }
 function toggle() {
   if (!el.value) return
+  if (!props.active) return emit('start')
   const paused = !el.value.paused
   apply(paused, el.value.ended ? 0 : el.value.currentTime)
   channel.postMessage({ name: props.name, paused, time: el.value.currentTime })
@@ -46,9 +48,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <video v-if="src" v-show="active" ref="el" class="demo-video" :src="src" muted playsinline preload="auto" @click.stop="toggle" />
+  <video v-if="src" ref="el" class="demo-video" :src="src" muted playsinline preload="auto" @click.stop="toggle" />
+  <div v-if="src && !active" class="demo-play" aria-hidden="true"><ph-play-fill /></div>
 </template>
 
 <style scoped>
-.demo-video { position: absolute; inset: 0; z-index: 30; width: 100%; height: 100%; object-fit: contain; background: #1a1230; pointer-events: auto; }
+.demo-video { position: absolute; inset: 0; z-index: 30; width: 100%; height: 100%; object-fit: contain; background: #1a1230; pointer-events: auto; cursor: pointer; }
+.demo-play { position: absolute; left: 50%; bottom: 14%; z-index: 31; transform: translateX(-50%); display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; background: #5a30c5; color: #fff; font-size: 2.8rem; pointer-events: none; }
 </style>

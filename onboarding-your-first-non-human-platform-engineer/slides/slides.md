@@ -495,9 +495,6 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 -->
 
 ---
-video: 1-hire
-clicks: 1
----
 
 # Demo: hire the agent
 
@@ -513,11 +510,23 @@ clicks: 1
 <div class="outcome">What you'll learn · 1</div>
 
 <!--
-- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
+- The recorded demo is on the next slide. The notes below are for running it live.
 - Live demo, Engin, about three minutes. A human runs this program, with the deploy credentials.
 - Eight resources: the stack, the AWS provider, the IAM role and its two policies, the ESC environment, the Pulumi Cloud role and the agent.
 - Open the agent in Pulumi Cloud: instructions, role, Linear. Then open the role.
 - For the live run the agent must not exist yet: destroy the agent stack after the last rehearsal (TUTORIAL.md, "One hour before"). Fallback: leave the agent in place, run pulumi preview and open it in the console.
+-->
+
+---
+video: 1-hire
+clicks: 1
+transition: none
+---
+
+<div class="vid"><h1>Hire</h1><p>The new colleague and its badge</p></div>
+
+<!--
+- The recorded demo from the rehearsal. The first click plays it, Space pauses it, the next click goes on.
 -->
 
 ---
@@ -677,9 +686,6 @@ divider: true
 -->
 
 ---
-video: 2-build
-clicks: 7
----
 
 # Demo: the agent takes the ticket
 
@@ -709,7 +715,7 @@ clicks: 7
 </style>
 
 <!--
-- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
+- The recorded demo is on the next slide. The notes below are for running it live.
 - Type "Take ACME-1." in Pulumi Cloud first, then talk through this slide while it works.
 - This is the agent's job description as a picture. In the rehearsals it followed all six steps from one prompt.
 - Memory: it asks what the team has decided about the thing it is about to change. Its login can read the memory, not write it.
@@ -719,6 +725,18 @@ clicks: 7
 - The comment in Linear shows the name of the person who owns the API key, not the agent's name. Say so before someone asks.
 - If the task is slow, go on with the review on the finished trail from the rehearsal. The live trail needs about eight minutes until every check is green, because the review stack builds a full copy of the shop.
 - Pulumi Agents work in the Entire repositories the Pulumi plugin can access: clone, push a branch, open a trail. Source: pulumi.com/docs/integrations/version-control/entire, "Pulumi Agents".
+-->
+
+---
+video: 2-build
+clicks: 1
+transition: none
+---
+
+<div class="vid"><h1>Build</h1><p>"Take ACME-1."</p></div>
+
+<!--
+- The recorded demo from the rehearsal. The first click plays it, Space pauses it, the next click goes on.
 -->
 
 ---
@@ -744,9 +762,6 @@ divider: true
 -->
 
 ---
-video: 3-review
-clicks: 5
----
 
 # Demo: review the trail
 
@@ -770,7 +785,7 @@ clicks: 5
 <div class="outcome">What you'll learn · 3</div>
 
 <!--
-- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
+- The recorded demo is on the next slide. The notes below are for running it live.
 - About four minutes: one for the why, three in the browser.
 - Why: an agent can open ten changes before lunch. Nobody reads ten infrastructure diffs line by line, and the diff does not show what happens to the cloud.
 - Learning outcome 3: review agent-written infrastructure on an Entire Trail, where the intent, the agent session, the review findings and the Pulumi preview check sit with the diff. In Entire, a trail is the equivalent of a pull request.
@@ -782,6 +797,18 @@ clicks: 5
 - Review stack: Pulumi Deployments creates a copy for the trail, updates it on every commit and destroys it on merge or close. It needs about eight minutes.
 - Source: pulumi.com/docs/integrations/version-control/entire, "Capabilities".
 - Handover to Lizzie, about five minutes.
+-->
+
+---
+video: 3-review
+clicks: 1
+transition: none
+---
+
+<div class="vid"><h1>Review</h1><p>More than the diff</p></div>
+
+<!--
+- The recorded demo from the rehearsal. The first click plays it, Space pauses it, the next click goes on.
 -->
 
 ---
@@ -921,9 +948,6 @@ divider: true
 -->
 
 ---
-video: 4-deploy
-clicks: 1
----
 
 # Demo: ship it
 
@@ -936,11 +960,23 @@ clicks: 1
 </div>
 
 <!--
-- Approve and merge the finished trail live. Then the last click plays the recorded deployment full screen. Space pauses it, the next click leaves it.
+- Approve and merge the finished trail live. Then show the recorded deployment on the next slide.
 - Live demo, Engin, about two minutes. The merge to main starts push-to-deploy, and Pulumi Deployments runs pulumi up with acme-commerce/deploy. The merge is the one click in this hour that changes dev.
 - Merge the finished trail, not the one from a few minutes ago: the gate waits for every check that has started, the review stack included.
 - The agent commented on the ticket when it opened the trail. Nothing moves the ticket by itself: close ACME-1 by hand.
 - Do not wait for the deployment to finish. Type "Take ACME-2." now, so the agent is done when you get to its demo (three to four minutes).
+-->
+
+---
+video: 4-deploy
+clicks: 1
+transition: none
+---
+
+<div class="vid"><h1>Deploy</h1><p>After the merge, Pulumi Deployments applies</p></div>
+
+<!--
+- The recorded demo from the rehearsal. The first click plays it, Space pauses it, the next click goes on.
 -->
 
 ---
@@ -1010,9 +1046,6 @@ divider: true
 -->
 
 ---
-video: 5-guardrail
-clicks: 1
----
 
 # Demo: "Take ACME-2."
 
@@ -1028,7 +1061,7 @@ clicks: 1
 <div class="outcome">What you'll learn · 4</div>
 
 <!--
-- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
+- The recorded demo is on the next slide. The notes below are for running it live.
 - Live demo, Engin, about four minutes. Two layers.
 - Layer one, the agent. It started during Deploy. In the rehearsals it previewed the rename, saw the replace, threw its change away and explained the risk in the task and on the ticket. That is an instruction, and instructions can fail.
 - Layer two does not depend on the agent: open the red trail you prepared, with the same two-line diff pushed by a human.
@@ -1038,8 +1071,17 @@ clicks: 1
 -->
 
 ---
-video: 6-memory
+video: 5-guardrail
 clicks: 1
+transition: none
+---
+
+<div class="vid"><h1>Guardrail</h1><p>The ticket that must not ship</p></div>
+
+<!--
+- The recorded demo from the rehearsal. The first click plays it, Space pauses it, the next click goes on.
+-->
+
 ---
 
 # Demo: the agent remembers, a human decides what
@@ -1074,7 +1116,7 @@ clicks: 1
 <div class="outcome">What you'll learn · 2</div>
 
 <!--
-- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
+- The recorded demo is on the next slide. The notes below are for running it live.
 - About four minutes: one for the why, three in the browser. A memory that every future task reads is powerful, so it gets the same review as code.
 - Why not let the agent write it directly? One wrong lesson, or one planted through a ticket, would steer every task after it.
 - The agent's Entire login can only read the memory. Only the pipeline has a login that can write, and only a merge to main starts it.
@@ -1083,6 +1125,18 @@ clicks: 1
 - The pipeline takes about two minutes. Show it starting, then go on with the last step.
 - The last step is prepared: open the rehearsal task in which the agent got ACME-2 again and found the lesson in memory.
 - Close the red trail after the session.
+-->
+
+---
+video: 6-memory
+clicks: 1
+transition: none
+---
+
+<div class="vid"><h1>Memory</h1><p>The agent remembers, a human decides what</p></div>
+
+<!--
+- The recorded demo from the rehearsal. The first click plays it, Space pauses it, the next click goes on.
 -->
 
 ---
