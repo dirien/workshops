@@ -1,6 +1,6 @@
 # Slides: onboarding-your-first-non-human-platform-engineer
 
-Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 35 slides. Engin presents the Pulumi parts and runs every demo. Lizzie runs no demo: Lizzie's four slides (placeholders until Lizzie fills them in) are one Entire overview and three deep dives.
+Slidev deck for "Onboarding your first non-human platform engineer". 60 minutes, presented by Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire) on 2026-12-08. 35 slides. Engin presents the Pulumi parts and runs every demo. Lizzie runs no demo: Lizzie's four slides are one Entire overview and three deep dives.
 
 Event page: [pulumi.com/events/onboarding-your-first-non-human-platform-engineer](https://www.pulumi.com/events/onboarding-your-first-non-human-platform-engineer/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops)
 
@@ -25,11 +25,11 @@ One ticket through the agentic SDLC, with Linear, Pulumi Agents and Entire. The 
 
 The Pulumi Agent is the only coding agent in the story. Its session is the one on the trail, and it is the one that uses Continuous Memory. Do not add a second coding agent for either.
 
-1. Intro (7 min, slides 1 to 11): cover, speakers, housekeeping, the classic SDLC as a reminder, "Now it's 2026", "Agents are everywhere", the agenda (the agentic SDLC with brackets for what agents do and what humans decide, plus the big `StageMap`), what a new hire needs, the repo. The stack `dev` plays production. Then Lizzie's overview placeholder, "What is Entire?".
-2. Hire (14 min, slides 12 to 17, outcomes 1 and 2): the contract (`../agent/index.ts`), the two badges and why, "Demo: hire the agent", `AGENTS.md`, the Continuous Memory placeholder.
+1. Intro (7 min, slides 1 to 11): cover, speakers, housekeeping, the classic SDLC as a reminder, "Now it's 2026", "Agents are everywhere", the agenda (the agentic SDLC with brackets for what agents do and what humans decide, plus the big `StageMap`), what a new hire needs, the repo. The stack `dev` plays production. Then Lizzie's overview, "What is Entire?".
+2. Hire (14 min, slides 12 to 17, outcomes 1 and 2): the contract (`../agent/index.ts`), the two badges and why, "Demo: hire the agent", `AGENTS.md`, Lizzie on Continuous Memory.
 3. Plan (2 min, slides 18 and 19): ACME-1 in Linear.
 4. Build (6 min, slides 20 and 21): "Demo: the agent takes the ticket". Engin types "Take ACME-1." in Pulumi Cloud and explains the loop while it works.
-5. Review (11 min, slides 22 to 26, outcome 3): "Demo: review the trail" (the finished trail, with the agent's session), the Trails and review agents placeholders, the merge gate.
+5. Review (11 min, slides 22 to 26, outcome 3): "Demo: review the trail" (the finished trail, with the agent's session), Lizzie on Trails and Gates, the merge gate.
 6. Deploy (4 min, slides 27 and 28, outcome 3): "Demo: ship it". A human merges, Pulumi Deployments applies. Engin types "Take ACME-2." here.
 7. Guardrail (10 min, slides 29 to 32, outcomes 4 and 2): "Would you approve this?" shows the diff and asks before it answers. Then the agent stops at the replace; on a prepared trail, a human pushes it anyway and `protect` and the gate block it. Then the twist: the agent proposes a lesson on a trail, a human merges it, and the `remember` pipeline (Pulumi Delivery) saves it to Continuous Memory.
 8. Wrap (6 min with Q&A, slides 33 to 35, outcome 5): the checklist (mirrors the five needs on slide 9), "Take it home" with QR codes, Questions.
@@ -38,15 +38,13 @@ Slide patterns: a divider per stage (`divider: true`), Why + building blocks (`.
 
 Every demo note comes from a rehearsal on 2026-12-06, except the live `pulumi up` from zero, which has not been timed. Linear does not start the agent, and its Linear comments carry the name of the API key's owner.
 
-## Lizzie placeholder convention
+## Lizzie's slides
 
-- A placeholder slide starts with `<!-- LIZZIE: replace -->` as its first body line. `grep -n "LIZZIE: replace" slides.md` lists every open placeholder.
-- It shows a dashed frame (`.ph__box`) titled "Suggested topics to talk about" with cues from Entire's public docs, and the muted caption "Placeholder for Lizzie Siegle (Entire)" (`.ph__cap` with `!text-[var(--p-fg-muted)]`).
-- Four slides: What is Entire? (Intro, overview only), Continuous Memory (Hire), Entire Trails (Review), Reviewing agent-written code (Review: review agents Code review, Security review, Slop; and Gates).
+- Four slides with `speaker: lizzie` in the frontmatter (it shows the bookmark from `global-top.vue`): What is Entire? (Intro), Continuous Memory (Hire), Entire Trails and "Gates enforce your merge rules" (Review). Text and pictures come from Lizzie's Google Slides copy of this deck, 2026-12-08.
+- The pictures are in `public/img/entire/`. The screenshots are cropped on purpose: the full ones show open security findings and a local home directory. Do not replace them with the full versions.
+- The two memory pictures are screenshots of entire.com/about#continuous-memory.
 - Lizzie's photo (`public/img/lizzie-siegle.jpg`) comes from the event page (`/images/people/lizzie-siegle.jpg` on pulumi.com). The handles on the speaker slide (X, LinkedIn, GitHub) and the Questions slide (X, GitHub) come from lizziesiegle.com and github.com/elizabethsiegle.
-- Notes on placeholders cite only Entire's public docs and the Pulumi Entire integration page. Do not add Entire features that are not in those sources.
 - Do not put a live demo on these slides.
-- When Lizzie fills a slide, remove the marker comment and the caption, keep `speaker: lizzie` in the frontmatter (it shows the bookmark from `global-top.vue`) and the presenter notes block at the end.
 
 ## Navigation
 

@@ -34,7 +34,7 @@ defaults:
 
 <!--
 - Welcome. Sixty minutes. Today we onboard a new platform engineer. The new hire is a Pulumi Agent.
-- Engin runs all the demos. Lizzie introduces Entire, then goes deeper twice: the memory during the hire, and Trails and review agents during the review.
+- Engin runs all the demos. Lizzie introduces Entire, then goes deeper twice: the memory during the hire, and Trails and Gates during the review.
 -->
 
 ---
@@ -350,28 +350,28 @@ routeAlias: stage-intro
 speaker: lizzie
 ---
 
-<!-- LIZZIE: replace -->
-
 # What is Entire?
 
-<div class="ph">
-  <div class="ph__box">
-    <p class="ph__title">Suggested topics to talk about</p>
-    <div class="gpu-caption gpu-caption--accent">Overview: the big picture, no deep dive yet</div>
-    <ul>
-      <li>The Git forge for agent-human collaboration</li>
-      <li>Host your repos on Entire, or mirror them from GitHub</li>
-      <li>Sessions are stored with the code: prompts, responses and tool calls</li>
-      <li>Works with Claude Code, Codex, Cursor and more</li>
-      <li>Later today: Continuous Memory, Trails and review agents</li>
-    </ul>
+<div class="lz">
+  <div class="lz__text">
+    <p class="lz__big">A Git forge for<br/>people and agents</p>
+    <p>Host code, keep sessions, and review changes with their context.</p>
+    <ol>
+      <li>Install the CLI</li>
+      <li>Run <code>entire enable</code> in this repo</li>
+      <li>Code, then commit</li>
+    </ol>
   </div>
-  <p class="ph__cap !text-[var(--p-fg-muted)]">Placeholder for Lizzie Siegle (Entire)</p>
+  <div class="lz__stack">
+    <img v-click.hide="1" src="/img/entire/session.png" alt="A coding session in Entire: the prompt, the agent's responses and its tool calls" />
+    <img v-click="[1, 2]" src="/img/entire/trail-overview.png" alt="An Entire Trail: the intent, review scores, merge requirements and timeline" />
+    <img v-click="2" src="/img/entire/continuous-memory.png" alt="Continuous Memory on entire.com: retrieve context, fewer tokens, smarter sessions, one brain for the team" />
+  </div>
 </div>
 
 <!--
-- LIZZIE: this slide is yours, about two minutes. Replace the dashed frame; keep the LIZZIE marker comment until it is done.
-- The big picture only: what Entire is, and why a team with agents needs it. Memory, Trails and review agents each get their own slide later.
+- Lizzie's slide. About two minutes. Three pictures, one per click: a session, a trail, Continuous Memory.
+- The big picture only: what Entire is, and why a team with agents needs it. Memory, Trails and Gates each get their own slide later.
 - Cues from Entire's public docs only (entire.com and docs.entire.com):
   - "The Git forge for agent-human collaboration."
   - Code hosting: host repositories on Entire's distributed Git network, or mirror existing GitHub repositories and keep GitHub as the source of truth.
@@ -572,28 +572,21 @@ clicks: 1
 speaker: lizzie
 ---
 
-<!-- LIZZIE: replace -->
-
 # Continuous Memory
 
-<div class="ph">
-  <div class="ph__box">
-    <p class="ph__title">Suggested topics to talk about</p>
-    <div class="gpu-caption gpu-caption--accent">Deep dive: teach the rules once</div>
-    <ul>
-      <li>Shared memory of the project: decisions, rules and lessons learned</li>
-      <li>Every new agent session starts with that context</li>
-      <li>Memory belongs to the repo, so it moves between coding agents</li>
-      <li>Built from agent sessions, checkpoints, docs and code context</li>
-    </ul>
-  </div>
-  <p class="ph__cap !text-[var(--p-fg-muted)]">Placeholder for Lizzie Siegle (Entire)</p>
+<p class="lz__lead">Give your next agent session a head start with existing project context!</p>
+
+<div class="lz-mem">
+  <div><p class="lz__big">Graph maps the code.</p><img src="/img/entire/memory-graph.png" alt="entire-graph: relevant files, a symbol and a decision become one small context card" /></div>
+  <div><p class="lz__big">Brain keeps the history.</p><img src="/img/entire/memory-brain.png" alt="entire-brain: sessions, facts, docs and the graph feed a new session that starts with three memories" /></div>
 </div>
+
+<p class="lz__lead !mt-4 !mb-0">Ask your agent: “What should I know before changing retries?”</p>
 
 <div class="outcome">What you'll learn · 2</div>
 
 <!--
-- LIZZIE: this slide is yours. Replace the dashed frame with your own content; keep the LIZZIE marker comment until you are done so we can find open placeholders with grep.
+- Lizzie's slide. The two pictures are from entire.com/about#continuous-memory.
 - Learning outcome 2: teach an agent your team's infrastructure rules once with Entire's Continuous Memory, so every future session starts with them.
 - Cues from Entire's public docs only:
   - entire.com lists Continuous Memory as "Turn your repo into a multi-agent brain".
@@ -795,28 +788,24 @@ clicks: 5
 speaker: lizzie
 ---
 
-<!-- LIZZIE: replace -->
-
 # Entire Trails
 
-<div class="ph">
-  <div class="ph__box">
-    <p class="ph__title">Suggested topics to talk about</p>
-    <div class="gpu-caption gpu-caption--accent">Deep dive: the trail as the unit of review</div>
-    <ul>
-      <li>Start a trail from intent: an issue, a request, or straight from the agent</li>
-      <li>Changes, commits, checkpoints and agent sessions grouped together</li>
-      <li>One trail can span several repositories</li>
-      <li>Eval scores at the top, calculated on every push</li>
-    </ul>
+<div class="lz">
+  <div class="lz__text">
+    <p class="lz__big">Start with the goal.<br/>Review the evidence.</p>
+    <p>Write the outcome.<br/>Link a branch.<br/>Push and review.</p>
+    <p class="lz__accent">Sessions and findings help you decide what needs another pass.</p>
   </div>
-  <p class="ph__cap !text-[var(--p-fg-muted)]">Placeholder for Lizzie Siegle (Entire)</p>
+  <figure class="lz__fig">
+    <img src="/img/entire/trail-evidence.png" alt="A trail's review scores and merge requirements: code review and security review fail, an approval is required, one check failed" />
+    <figcaption>Link related changes across repos.</figcaption>
+  </figure>
 </div>
 
 <div class="outcome">What you'll learn · 3</div>
 
 <!--
-- LIZZIE: this slide is yours. Replace the dashed frame; keep the LIZZIE marker comment until it is done.
+- Lizzie's slide. The picture is one of Lizzie's own trails.
 - Cues from Entire's public docs only (docs.entire.com/guides/trails/overview):
   - Trails are Entire's replacement for the pull request for agentic coding. Eval scores sit at the top and are calculated on every push.
   - A trail can begin with a bug report or a feature request, or straight from the agent, before or after implementation starts.
@@ -831,31 +820,29 @@ speaker: lizzie
 speaker: lizzie
 ---
 
-<!-- LIZZIE: replace -->
+# Gates enforce your merge rules
 
-# Reviewing agent-written code
-
-<div class="ph">
-  <div class="ph__box">
-    <p class="ph__title">Suggested topics to talk about</p>
-    <div class="gpu-caption gpu-caption--accent">Deep dive: review agents and Gates</div>
-    <div class="grid grid-cols-3 gap-5 my-2">
-      <div class="gpu-card"><div class="gpu-caption gpu-caption--accent">Code review</div><p class="!mt-2 !mb-0 !text-[1.05rem]">Reviews every push and flags what to fix</p></div>
-      <div class="gpu-card"><div class="gpu-caption gpu-caption--accent">Security review</div><p class="!mt-2 !mb-0 !text-[1.05rem]">Checks every change for a possible breach</p></div>
-      <div class="gpu-card"><div class="gpu-caption gpu-caption--accent">Slop</div><p class="!mt-2 !mb-0 !text-[1.05rem]">Catches sloppy patterns and drift before merge</p></div>
-    </div>
-    <ul>
-      <li>Gates: branch up to date, human review, findings, checks</li>
-      <li>The agent fixes the findings and pushes until the scores are stable</li>
+<div class="lz">
+  <div class="lz__text">
+    <p class="lz__accent">Repository → Settings → Gates</p>
+    <p class="lz__muted">Choose the requirements</p>
+    <ul class="lz__gates">
+      <li>Branch freshness</li>
+      <li>Human approvals</li>
+      <li>Blocking findings</li>
+      <li>Required checks</li>
     </ul>
   </div>
-  <p class="ph__cap !text-[var(--p-fg-muted)]">Placeholder for Lizzie Siegle (Entire)</p>
+  <figure class="lz__fig">
+    <img src="/img/entire/gates.png" alt="Merge blocked: an approval is required and four findings are blocking. The branch is up to date." />
+    <figcaption class="lz__accent">Fix the blocking issue, then check again</figcaption>
+  </figure>
 </div>
 
 <div class="outcome">What you'll learn · 3</div>
 
 <!--
-- LIZZIE: this slide is yours. Replace the dashed frame; keep the LIZZIE marker comment until it is done.
+- Lizzie's slide. The picture is from Entire's Gates documentation.
 - Cues from Entire's public docs only:
   - docs.entire.com/guides/trails/agents: Agents are configurable AI jobs that review the changes on a trail, in isolated cloud sandboxes or on your own machine. Each reports a score and flags Findings. Presets: Code review (reviews every push and flags what needs to be fixed), Security review (checks every change for anything that could lead to a security breach), Slop (catches sloppy patterns and drift before merge). Custom agents are possible, for example a Migration Risk agent.
   - docs.entire.com/guides/trails/overview: each eval shows the current run next to the last five runs; the agent keeps correcting and pushing until the scores stabilize.
