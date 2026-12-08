@@ -6,7 +6,7 @@ info: |
   Engin Diri (Principal Solutions Architect, Pulumi) and Lizzie Siegle (Staff Developer Advocate, Entire).
   8 December 2026, 60 minutes.
 
-  Repo: https://github.com/dirien/workshops/tree/main/onboarding-your-first-non-human-platform-engineer
+  Repo: https://github.com/pulumi/workshops/tree/main/onboarding-your-first-non-human-platform-engineer
 transition: slide-left
 mdc: true
 canvasWidth: 1920
@@ -1222,10 +1222,10 @@ routeAlias: stage-wrap
       </div>
     </div>
     <div class="thanks__person">
-      <div class="thanks__qr"><QRCode data="https://github.com/dirien/workshops/tree/main/onboarding-your-first-non-human-platform-engineer" dark="#000000" /></div>
+      <div class="thanks__qr"><QRCode data="https://github.com/pulumi/workshops/tree/main/onboarding-your-first-non-human-platform-engineer" dark="#000000" /></div>
       <div class="thanks__name">Workshop repo</div>
       <div class="thanks__org">programs · tutorial · slides</div>
-      <div class="thanks__qr-label"><carbon-logo-github />dirien/workshops</div>
+      <div class="thanks__qr-label"><carbon-logo-github />pulumi/workshops</div>
     </div>
   </div>
 </div>

@@ -4,7 +4,7 @@ const pulumi = (path: string) =>
   `https://www.pulumi.com/docs/${path}/?utm_source=GitHub&utm_medium=referral&utm_campaign=workshops`
 
 export const docs: Record<string, { label: string; from: string; url: string }> = {
-  repo: { label: 'Code, tutorial, slides', from: 'GitHub', url: 'https://github.com/dirien/workshops/tree/main/onboarding-your-first-non-human-platform-engineer' },
+  repo: { label: 'Code, tutorial, slides', from: 'GitHub', url: 'https://github.com/pulumi/workshops/tree/main/onboarding-your-first-non-human-platform-engineer' },
   agents: { label: 'Pulumi Agents', from: 'Pulumi', url: pulumi('ai/agents') },
   asCode: { label: 'Agents as code', from: 'Pulumi', url: pulumi('ai/agents/as-code') },
   linear: { label: 'Linear integration', from: 'Pulumi', url: pulumi('ai/agents/integrations/linear') },
