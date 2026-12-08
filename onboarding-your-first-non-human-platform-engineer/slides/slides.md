@@ -495,10 +495,13 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 -->
 
 ---
+video: 1-hire
+clicks: 1
+---
 
 # Demo: hire the agent
 
-<div class="demo-row"><DemoBadge kind="live" /> a terminal in <code>agent/</code>, then Pulumi Cloud</div>
+<div class="demo-row"><DemoBadge kind="recorded" /> Pulumi Cloud</div>
 
 <div class="watch">
   <div class="watch__row"><span class="watch__n">1</span><code>pulumi up</code><span class="watch__res watch__res--ok">✓ 8 created</span></div>
@@ -510,6 +513,7 @@ const agent = new pulumiservice.api.agents.Definition("platform-engineer", {
 <div class="outcome">What you'll learn · 1</div>
 
 <!--
+- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
 - Live demo, Engin, about three minutes. A human runs this program, with the deploy credentials.
 - Eight resources: the stack, the AWS provider, the IAM role and its two policies, the ESC environment, the Pulumi Cloud role and the agent.
 - Open the agent in Pulumi Cloud: instructions, role, Linear. Then open the role.
@@ -680,6 +684,9 @@ divider: true
 -->
 
 ---
+video: 2-build
+clicks: 7
+---
 
 # Demo: the agent takes the ticket
 
@@ -689,7 +696,7 @@ divider: true
     <p>A person asks around when a ticket is vague. An agent needs to know where to look and when to stop.</p>
     <p>So every ticket runs through the same loop.</p>
     <p class="wb__punch">The agent proposes. It never applies.</p>
-    <div class="demo-row"><DemoBadge kind="live" /> Pulumi Cloud, then Entire and Linear</div>
+    <div class="demo-row"><DemoBadge kind="recorded" /> Pulumi Cloud</div>
   </div>
   <div class="wb__blocks">
     <div class="gpu-caption gpu-caption--accent">The loop in its job description</div>
@@ -709,6 +716,7 @@ divider: true
 </style>
 
 <!--
+- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
 - Type "Take ACME-1." in Pulumi Cloud first, then talk through this slide while it works.
 - This is the agent's job description as a picture. In the rehearsals it followed all six steps from one prompt.
 - Memory: it asks what the team has decided about the thing it is about to change. Its login can read the memory, not write it.
@@ -743,6 +751,9 @@ divider: true
 -->
 
 ---
+video: 3-review
+clicks: 5
+---
 
 # Demo: review the trail
 
@@ -752,7 +763,7 @@ divider: true
     <p>Agents can open more changes than a team can read line by line.</p>
     <p>For infrastructure, the diff shows code. It does not show what happens to the cloud.</p>
     <p class="wb__punch">Review the intent, the session and the plan, next to the diff.</p>
-    <div class="demo-row"><DemoBadge kind="live" /> the trail for ACME-1</div>
+    <div class="demo-row"><DemoBadge kind="recorded" /> the trail for ACME-1</div>
   </div>
   <div class="wb__blocks">
     <div class="gpu-caption gpu-caption--accent">Building blocks: one Entire Trail</div>
@@ -766,6 +777,7 @@ divider: true
 <div class="outcome">What you'll learn · 3</div>
 
 <!--
+- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
 - About four minutes: one for the why, three in the browser.
 - Why: an agent can open ten changes before lunch. Nobody reads ten infrastructure diffs line by line, and the diff does not show what happens to the cloud.
 - Learning outcome 3: review agent-written infrastructure on an Entire Trail, where the intent, the agent session, the review findings and the Pulumi preview check sit with the diff. In Entire, a trail is the equivalent of a pull request.
@@ -922,6 +934,9 @@ divider: true
 -->
 
 ---
+video: 4-deploy
+clicks: 1
+---
 
 # Demo: ship it
 
@@ -934,6 +949,7 @@ divider: true
 </div>
 
 <!--
+- Approve and merge the finished trail live. Then the last click plays the recorded deployment full screen. Space pauses it, the next click leaves it.
 - Live demo, Engin, about two minutes. The merge to main starts push-to-deploy, and Pulumi Deployments runs pulumi up with acme-commerce/deploy. The merge is the one click in this hour that changes dev.
 - Merge the finished trail, not the one from a few minutes ago: the gate waits for every check that has started, the review stack included.
 - The agent commented on the ticket when it opened the trail. Nothing moves the ticket by itself: close ACME-1 by hand.
@@ -1007,10 +1023,13 @@ divider: true
 -->
 
 ---
+video: 5-guardrail
+clicks: 1
+---
 
 # Demo: "Take ACME-2."
 
-<div class="demo-row"><DemoBadge kind="live" /> first the agent, then a human who pushes it anyway</div>
+<div class="demo-row"><DemoBadge kind="recorded" /> first the agent, then a human who pushes it anyway</div>
 
 <div class="watch">
   <div class="watch__row"><span class="watch__n">1</span><span><strong>The house rule:</strong> the agent sees the replace and stops</span><span class="watch__res watch__res--ok">✓ no push</span></div>
@@ -1022,6 +1041,7 @@ divider: true
 <div class="outcome">What you'll learn · 4</div>
 
 <!--
+- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
 - Live demo, Engin, about four minutes. Two layers.
 - Layer one, the agent. It started during Deploy. In the rehearsals it previewed the rename, saw the replace, threw its change away and explained the risk in the task and on the ticket. That is an instruction, and instructions can fail.
 - Layer two does not depend on the agent: open the red trail you prepared, with the same two-line diff pushed by a human.
@@ -1031,10 +1051,13 @@ divider: true
 -->
 
 ---
+video: 6-memory
+clicks: 1
+---
 
 # Demo: the agent remembers, a human decides what
 
-<div class="demo-row"><DemoBadge kind="live" /> Entire, then the pipeline in Pulumi Cloud</div>
+<div class="demo-row"><DemoBadge kind="recorded" /> Entire, then the pipeline in Pulumi Cloud</div>
 
 <div class="flow">
   <div class="flow__step"><ph-robot class="flow__icon" /><strong>The agent</strong><span>writes down one lesson</span></div>
@@ -1064,6 +1087,7 @@ divider: true
 <div class="outcome">What you'll learn · 2</div>
 
 <!--
+- The last click plays the recorded demo full screen. Space pauses it, the next click leaves it. The notes below are for running it live.
 - About four minutes: one for the why, three in the browser. A memory that every future task reads is powerful, so it gets the same review as code.
 - Why not let the agent write it directly? One wrong lesson, or one planted through a ticket, would steer every task after it.
 - The agent's Entire login can only read the memory. Only the pipeline has a login that can write, and only a merge to main starts it.
