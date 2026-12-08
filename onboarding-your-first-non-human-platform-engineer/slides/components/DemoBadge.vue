@@ -30,7 +30,7 @@ defineProps({
 
 .demo-badge-live {
   background: var(--p-primary);
-  color: #fff;
+  color: var(--p-bg);
 }
 .demo-badge-recorded {
   background: transparent;

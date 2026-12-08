@@ -9,7 +9,7 @@ import { useNav, useSlideContext } from '@slidev/client'
 // position. Copied from bedrock-per-team-token-metering (ported from extending-pulumi-neo,
 // itself adapted from build-your-own-iac's ActNav).
 //
-//   size="lg"  on the agenda slide and the five day dividers (prominent, names always shown;
+//   size="lg"  on the agenda slide and the stage dividers (prominent, names always shown;
 //              on the agenda slide no stage has started yet, so every name reads as ahead)
 //   size="sm"  in global-top.vue (corner strip on every other slide, only the current name shows)
 const props = defineProps({
@@ -20,17 +20,10 @@ const props = defineProps({
   page: { type: Number, default: 0 },
 })
 
-const ORDER = ['intro', 'day1', 'day2', 'day3', 'day4', 'day5', 'wrap']
+const ORDER = ['intro', 'hire', 'plan', 'build', 'review', 'deploy', 'guardrail', 'wrap']
 
-// Display names. Aliases must stay URL-safe, so multi-word stages get a label here.
-const LABEL = {
-  day1: 'Day 1 · access',
-  day2: 'Day 2 · rules',
-  day3: 'Day 3 · first task',
-  day4: 'Day 4 · review',
-  day5: 'Day 5 · safe mistake',
-}
-const nameOf = (stage) => LABEL[stage] ?? stage
+// The alias is also the display name.
+const nameOf = (stage) => stage
 
 const nav = useNav()
 const { $page } = useSlideContext()

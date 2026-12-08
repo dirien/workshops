@@ -1,8 +1,0 @@
-# The agent's view of the dev stack: the same config as Pulumi.dev.yaml, without
-# the pulumi-idp/auth import. The AWS credentials come only from the read-only
-# ESC environment the agent runs under, so preview works and up is denied:
-#   pulumi env run <org>/onboarding-agent/agent-readonly -- \
-#     pulumi preview --stack dev --config-file Pulumi.dev.agent.yaml
-# Do not add an `environment:` import here. Keep `config:` identical to Pulumi.dev.yaml.
-config:
-  aws:region: us-east-2
